@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App colours. The palette is taken from the pixel icon art. -->
+<resources>
+    <color name="bg">#F4F8FF</color>
+    <color name="surface">#FFFFFF</color>
+    <!-- Navy: text, outlines and hard shadows (contrast 12.7:1 on bg). The other ratios in this file are contrast
+         ratios too. -->
+    <color name="ink">#0B2A6B</color>
+    <color name="muted">#4D5B7A</color>
+    <color name="highlight">#FFD21F</color>
+    <color name="success">#1F7A4D</color>
+    <color name="success_soft">#D7F5E3</color>
+    <color name="success_text">#1B5E3A</color>
+    <color name="error">#D64545</color>
+    <color name="error_soft">#FDE2E1</color>
+    <color name="error_text">#9B1C1C</color>
+    <color name="alert_soft">#FFE3C2</color>
+    <color name="alert_text">#6B4206</color>
+    <color name="warn">#C77C0E</color>
+    <color name="unsure_soft">#E6F0FA</color>
+    <color name="unsure_text">#164A7A</color>
+
+    <color name="sky">#1E7BF2</color>          <!-- header bands; white only for large text / icons (4.1:1) -->
+    <color name="sky_dark">#0B5BD3</color>     <!-- question bubble, secondary buttons; white text 6.1:1 -->
+    <color name="primary">#E05A00</color>      <!-- main buttons; white pixel text at 22sp+ (3.7:1, large text) -->
+    <color name="primary_waiting">#E9935A</color> <!-- main button while the app is busy (log in, sign up) -->
+    <color name="late">#F2A33A</color>         <!-- Time's up -->
+    <color name="late_text">#3D2604</color>    <!-- text on late (6.8:1) -->
+    <color name="flag_red">#D7262E</color>     <!-- red-and-white stripe under headers -->
+
+    <!-- Pixel game style -->
+    <color name="badge_ring_off">#8A9BBF</color>
+    <color name="badge_dot_off">#C7FFFFFF</color>
+    <color name="hud">#EB0B2A6B</color>
+    <color name="tile_empty">#E9EFF9</color>
+    <color name="tile_empty_line">#9AA9C7</color>
+    <color name="done_soft">#D7F5E3</color>
+    <color name="next_soft">#FFF1A8</color>
+    <color name="link_blue">#0B5BD3</color>
+    <color name="gauge_green">#5CCB7C</color>   <!-- quiz time bar on navy -->
+    <color name="icon_chip">#8FD0FF</color>     <!-- disaster icon chip -->
+    <color name="disaster_haze">#FFB347</color>
+    <color name="disaster_flood">#8FD3FF</color>
+    <color name="disaster_landslide">#D9C2A0</color>
+    <color name="disaster_fire">#FF8F7A</color>
+    <color name="disaster_earthquake">#C9B8FF</color>
+
+    <!-- Navy (ink) at lower opacity: ink_12 ripples and timer-ring track, ink_08 photo tint,
+         ink_40 disabled outline and hint text. -->
+    <color name="ink_12">#1F0B2A6B</color>
+    <color name="ink_08">#140B2A6B</color>
+    <color name="ink_45">#730B2A6B</color>
+    <color name="ink_40">#660B2A6B</color>
+    <color name="white">#FFFFFF</color>
+    <!-- Sky blue sampled from the pixel icon art: launcher icon background and splash icon circle. -->
+    <color name="icon_sky">#0170F0</color>
+</resources>

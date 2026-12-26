@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pack sheet, opened by tapping an unpacked go-bag item: Kenyalang, the hornbill mascot, tossing the item
+     into the bag, the item card, the go-bag meter with this item's block in yellow, PACK IT! and FIND A <SHOP>. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/scene"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:minHeight="260dp"
+        android:background="@color/sky"
+        android:clipChildren="false">
+
+        <ImageView
+            android:id="@+id/sky"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop" />
+
+        <com.swe401.readymy.ui.common.OutlineTextView
+            android:id="@+id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="30dp"
+            android:accessibilityHeading="true"
+            android:text="NEW ITEM!"
+            android:textAppearance="@style/TextAppearance.ReadyMY.Display"
+            android:textColor="@color/highlight"
+            android:textSize="48sp" />
+
+        <FrameLayout
+            android:id="@+id/close"
+            android:layout_width="48dp"
+            android:layout_height="50dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="14dp"
+            android:layout_marginEnd="14dp"
+            android:clickable="true"
+            android:contentDescription="Close, back to Go-bag"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_gravity="center"
+                android:layout_marginBottom="2dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_close" />
+        </FrameLayout>
+
+        <!-- Kenyalang-and-bag group, raised 18dp so it stands on the grass strip of the skyline image. -->
+        <FrameLayout
+            android:layout_width="340dp"
+            android:layout_height="230dp"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="18dp"
+            android:clipChildren="false">
+
+            <ImageView
+                android:id="@+id/bird"
+                android:layout_width="140dp"
+                android:layout_height="140dp"
+                android:layout_gravity="bottom|start"
+                android:importantForAccessibility="no" />
+
+            <ImageView
+                android:id="@+id/bag"
+                android:layout_width="132dp"
+                android:layout_height="132dp"
+                android:layout_gravity="bottom|end"
+                android:importantForAccessibility="no" />
+
+            <View android:layout_width="8dp" android:layout_height="8dp" android:layout_marginStart="132dp" android:layout_marginTop="80dp" android:background="@drawable/px_trail_dot" />
+            <View android:layout_width="8dp" android:layout_height="8dp" android:layout_marginStart="158dp" android:layout_marginTop="50dp" android:background="@drawable/px_trail_dot" />
+            <View android:layout_width="8dp" android:layout_height="8dp" android:layout_marginStart="188dp" android:layout_marginTop="34dp" android:background="@drawable/px_trail_dot" />
+
+            <ImageView
+                android:id="@+id/flying"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:layout_marginStart="218dp"
+                android:layout_marginTop="14dp"
+                android:importantForAccessibility="no"
+                android:rotation="18" />
+
+            <com.swe401.readymy.ui.common.OutlineTextView
+                android:id="@+id/plusOne"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="290dp"
+                android:layout_marginTop="52dp"
+                android:importantForAccessibility="no"
+                android:text="+1"
+                android:textAppearance="@style/TextAppearance.ReadyMY.Display"
+                android:textColor="@color/highlight"
+                android:textSize="30sp" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="8dp"
+        android:background="@drawable/flag_stripe" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:background="@color/ink" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="22dp">
+
+        <LinearLayout
+            android:id="@+id/itemCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="13dp"
+            android:paddingTop="13dp"
+            android:paddingEnd="13dp"
+            android:paddingBottom="17dp">
+
+            <FrameLayout
+                android:id="@+id/spriteBox"
+                android:layout_width="74dp"
+                android:layout_height="74dp">
+
+                <ImageView
+                    android:id="@+id/sprite"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tag"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="6dp"
+                    android:paddingTop="4dp"
+                    android:paddingEnd="6dp"
+                    android:paddingBottom="4dp"
+                    android:textAppearance="@style/TextAppearance.ReadyMY.Pixel"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textAppearance="@style/TextAppearance.ReadyMY.Pixel"
+                    android:textSize="30sp" />
+
+                <TextView
+                    android:id="@+id/where"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textAppearance="@style/TextAppearance.ReadyMY.Caption" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="GO-BAG"
+                android:textAppearance="@style/TextAppearance.ReadyMY.Pixel"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/meterText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.ReadyMY.Pixel"
+                android:textSize="18sp" />
+        </LinearLayout>
+
+        <com.swe401.readymy.ui.common.PixelBlocks
+            android:id="@+id/meter"
+            android:layout_width="match_parent"
+            android:layout_height="18dp"
+            android:layout_marginTop="6dp"
+            android:importantForAccessibility="no" />
+
+        <!-- The go-bag counts toward the READY score, so this line asks the student to tap PACK IT! only when the item
+             is really in the bag at home. -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Only tap PACK IT! when it is really in your bag at home."
+            android:textAppearance="@style/TextAppearance.ReadyMY.PixelNote" />
+
+        <TextView
+            android:id="@+id/pack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:minHeight="60dp" />
+
+        <TextView
+            android:id="@+id/find"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" />
+    </LinearLayout>
+</LinearLayout>

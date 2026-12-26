@@ -1,0 +1,611 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home: a header scene that changes with the time of day, the READY progress window, then the quizzes,
+     air check, safety tip, go-bag, Find nearby, official links and the tab bar. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:id="@+id/header"
+                android:layout_width="match_parent"
+                android:layout_height="292dp"
+                android:clipChildren="false"
+                android:background="@color/sky">
+
+                <ImageView
+                    android:id="@+id/sky"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_header_shade" />
+
+                <!-- App bar: the ReadyMY title, the streak chip and the SOS 999 button. MainActivity sets it as the
+                     action bar, so the options menu (menu_main.xml) opens from its right end.
+                     Assignment brief, Task 1a: App bar with options menu. -->
+                <com.google.android.material.appbar.MaterialToolbar
+                    android:id="@+id/toolbar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    android:elevation="0dp"
+                    android:minHeight="0dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="6dp"
+                    app:contentInsetStart="14dp"
+                    app:contentInsetEnd="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:accessibilityHeading="true"
+                        android:contentDescription="@string/app_name"
+                        android:importantForAccessibility="yes"
+                        android:orientation="horizontal">
+
+                        <com.swe401.readymy.ui.common.OutlineTextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:importantForAccessibility="no"
+                            android:text="Ready"
+                            android:textAppearance="@style/TextAppearance.ReadyMY.Display"
+                            android:textColor="@color/white"
+                            android:textSize="34sp" />
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center_vertical"
+                            android:adjustViewBounds="true"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/logo_my_flag" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/streakChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/space_8"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/sosChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="SOS, call 999"
+                        android:text="SOS 999" />
+                </LinearLayout>
+                </com.google.android.material.appbar.MaterialToolbar>
+
+                <LinearLayout
+                    android:id="@+id/bubble"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="100dp"
+                    android:layout_marginTop="68dp"
+                    android:orientation="vertical"
+                    android:paddingStart="14dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        android:id="@+id/greeting"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.ReadyMY.Pixel"
+                        android:textColor="@color/sky_dark"
+                        android:textSize="24sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Ready for today's question?"
+                        android:textAppearance="@style/TextAppearance.ReadyMY.Pixel"
+                        android:textSize="19sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/headerBird"
+                    android:layout_width="124dp"
+                    android:layout_height="124dp"
+                    android:layout_gravity="bottom|start"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginBottom="22dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitCenter" />
+
+                <LinearLayout
+                    android:id="@+id/progressHud"
+                    android:layout_width="236dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|end"
+                    android:layout_marginEnd="12dp"
+                    android:layout_marginBottom="14dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical"
+                    android:paddingStart="14dp"
+                    android:paddingTop="12dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/hudShield"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_shield" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:letterSpacing="0.04"
+                            android:text="READY"
+                            android:textAppearance="@style/TextAppearance.ReadyMY.Pixel"
+                            android:textColor="@color/white"
+                            android:textSize="21sp" />
+
+                        <TextView
+                            android:id="@+id/readiness"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.ReadyMY.Pixel"
+                            android:textColor="@color/highlight"
+                            android:textSize="36sp" />
+                    </LinearLayout>
+
+                    <com.swe401.readymy.ui.common.PixelBlocks
+                        android:id="@+id/readinessBar"
+                        android:layout_width="match_parent"
+                        android:layout_height="19dp"
+                        android:layout_marginTop="8dp"
+                        android:importantForAccessibility="no" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="9dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/hudQuiz"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:drawablePadding="4dp"
+                            android:gravity="center_vertical"
+                            android:textAppearance="@style/TextAppearance.ReadyMY.Pixel"
+                            android:textColor="@color/white"
+                            android:textSize="19sp" />
+
+                        <TextView
+                            android:id="@+id/hudKit"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:drawablePadding="4dp"
+                            android:gravity="center_vertical"
+                            android:textAppearance="@style/TextAppearance.ReadyMY.Pixel"
+                            android:textColor="@color/white"
+                            android:textSize="19sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:background="@drawable/flag_stripe" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:background="@color/ink" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingTop="18dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="28dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:accessibilityHeading="true"
+                            android:text="Learn and quiz"
+                            android:textAppearance="@style/TextAppearance.ReadyMY.Pixel"
+                            android:textSize="30sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Pick one to learn, then take the quiz"
+                            android:textAppearance="@style/TextAppearance.ReadyMY.PixelNote" />
+                    </LinearLayout>
+
+                    <FrameLayout
+                        android:id="@+id/howButton"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:clickable="true"
+                        android:contentDescription="How ReadyMY works"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:id="@+id/howIcon"
+                            android:layout_width="38dp"
+                            android:layout_height="40dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:paddingStart="8dp"
+                            android:paddingTop="7dp"
+                            android:paddingEnd="8dp"
+                            android:paddingBottom="9dp"
+                            android:src="@drawable/ic_question_mark" />
+                    </FrameLayout>
+                </LinearLayout>
+
+                <!-- The five disaster topics as a grid of cards (item_category_wide.xml for Haze, item_category.xml for
+                     the rest), filled by CategoryAdapter.
+                     Assignment brief, Task 1a: Recycler view. -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/categories"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:overScrollMode="never" />
+
+                <!-- Air check: the app is offline, so it points to the live reading on APIMS. It sits below the quiz
+                     cards so the first big button on Home starts learning instead of leaving the app. -->
+                <LinearLayout
+                    android:id="@+id/airCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="26dp"
+                    android:orientation="vertical"
+                    android:paddingStart="13dp"
+                    android:paddingTop="13dp"
+                    android:paddingEnd="13dp"
+                    android:paddingBottom="17dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <FrameLayout
+                            android:id="@+id/airIconBox"
+                            android:layout_width="54dp"
+                            android:layout_height="54dp">
+
+                            <ImageView
+                                android:id="@+id/airIcon"
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:accessibilityHeading="true"
+                                android:text="AIR CHECK"
+                                android:textAppearance="@style/TextAppearance.ReadyMY.Pixel" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Is the air safe today?"
+                                android:textAppearance="@style/TextAppearance.ReadyMY.Pixel"
+                                android:textSize="20sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:lineSpacingExtra="3dp"
+                                android:text="Today's live reading is on the official APIMS website."
+                                android:textAppearance="@style/TextAppearance.ReadyMY.PixelNote" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- The five Air Pollutant Index bands in order, from Good (green) to Hazardous (dark red). The row
+                         below labels the first, third and last band. -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="8dp"
+                        android:layout_marginTop="12dp"
+                        android:importantForAccessibility="noHideDescendants"
+                        android:orientation="horizontal">
+
+                        <View style="@style/Widget.ReadyMY.ApiBand" android:background="#1F8A4C" />
+                        <View style="@style/Widget.ReadyMY.ApiBand" android:background="#FFD21F" />
+                        <View style="@style/Widget.ReadyMY.ApiBand" android:background="#F2A33A" />
+                        <View style="@style/Widget.ReadyMY.ApiBand" android:background="#D7262E" />
+                        <View style="@style/Widget.ReadyMY.ApiBand" android:background="#6B1A3A" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Good 0-50"
+                            android:fontFamily="@font/jersey10"
+                            android:includeFontPadding="false"
+                            android:textColor="@color/muted"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center_horizontal"
+                            android:text="Unhealthy 101-200"
+                            android:fontFamily="@font/jersey10"
+                            android:includeFontPadding="false"
+                            android:textColor="@color/muted"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="end"
+                            android:text="Hazardous 300+"
+                            android:fontFamily="@font/jersey10"
+                            android:includeFontPadding="false"
+                            android:textColor="@color/muted"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/airGo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:contentDescription="Open the APIMS website for today's Air Pollutant Index" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="26dp"
+                    android:accessibilityHeading="true"
+                    android:text="Today's safety tip"
+                    android:textAppearance="@style/TextAppearance.ReadyMY.Pixel"
+                    android:textSize="30sp" />
+
+                <LinearLayout
+                    android:id="@+id/tipCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="18dp">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_lightbulb" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tipText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.ReadyMY.Body" />
+
+                        <TextView
+                            android:id="@+id/tipVideo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:drawablePadding="4dp"
+                            android:gravity="center_vertical"
+                            android:text="Watch the video"
+                            android:textAppearance="@style/TextAppearance.ReadyMY.Label"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="26dp"
+                    android:accessibilityHeading="true"
+                    android:text="Your go-bag"
+                    android:textAppearance="@style/TextAppearance.ReadyMY.Pixel"
+                    android:textSize="30sp" />
+
+                <LinearLayout
+                    android:id="@+id/bagCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingTop="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="16dp">
+
+                    <ImageView
+                        android:id="@+id/bagSprite"
+                        android:layout_width="62dp"
+                        android:layout_height="62dp"
+                        android:importantForAccessibility="no" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/bagCount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.ReadyMY.Pixel"
+                            android:textSize="24sp" />
+
+                        <com.swe401.readymy.ui.common.PixelBlocks
+                            android:id="@+id/bagBar"
+                            android:layout_width="match_parent"
+                            android:layout_height="14dp"
+                            android:layout_marginTop="6dp"
+                            android:importantForAccessibility="no" />
+
+                        <TextView
+                            android:id="@+id/bagNext"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:textAppearance="@style/TextAppearance.ReadyMY.Caption" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/bagGo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:importantForAccessibility="no" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="26dp"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:accessibilityHeading="true"
+                        android:text="Find nearby"
+                        android:textAppearance="@style/TextAppearance.ReadyMY.Pixel"
+                        android:textSize="30sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="3dp"
+                        android:text="Opens your maps app"
+                        android:textAppearance="@style/TextAppearance.ReadyMY.Caption" />
+                </LinearLayout>
+
+                <GridLayout
+                    android:id="@+id/nearbyGrid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:columnCount="2"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp"
+                    android:useDefaultMargins="false" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="26dp"
+                    android:accessibilityHeading="true"
+                    android:text="Official info"
+                    android:textAppearance="@style/TextAppearance.ReadyMY.Pixel"
+                    android:textSize="30sp" />
+
+                <LinearLayout
+                    android:id="@+id/officialList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/bottomNav"
+        layout="@layout/view_bottom_nav" />
+</LinearLayout>

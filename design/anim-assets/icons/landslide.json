@@ -1,0 +1,10 @@
+{
+  "frames": 4,
+  "ms": [
+    130,
+    130,
+    130,
+    130
+  ],
+  "block": "no single grid shared by the whole icon; block = 7 px in x and y, the slope's stair tread and riser (slope lines near x = 6 + 7k, y = 2 + 7k, 1-2 px jitter; median spacing of merged x cut lines 7 px); boulders have their own phase and about 7.2-7.6 px pitch; source debris bits are 11 x 11 px. Every move is a rigid shift of a whole source part by one 7 px block per frame; nothing is added or removed"
+}

@@ -1,0 +1,27 @@
+# Gradle / Android build output
+.gradle/
+.kotlin/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# APKs are published on the Releases page, not in the repository
+*.apk
+
+# Smoke test screenshots and data backups
+tools/smoke/out/
+
+# Animation work files (the frames, their scripts and json are kept)
+design/anim-assets/_work/
+design/anim-assets/work/
+design/anim-assets/debug/
+design/anim-assets/review/
+design/anim-assets/mock/
+design/anim-assets/icons/_debug/

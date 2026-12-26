@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light theme only. The Material colour slots are set to the app's own colours from colors.xml, so the default
+         Material colours do not show. -->
+    <style name="Theme.ReadyMY" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/success</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/success_soft</item>
+        <item name="colorOnPrimaryContainer">@color/success_text</item>
+        <item name="colorPrimaryInverse">@color/success_soft</item>
+        <item name="colorSecondary">@color/ink</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/surface</item>
+        <item name="colorOnSecondaryContainer">@color/ink</item>
+        <item name="colorTertiary">@color/unsure_text</item>
+        <item name="colorOnTertiary">@color/white</item>
+        <item name="colorTertiaryContainer">@color/unsure_soft</item>
+        <item name="colorOnTertiaryContainer">@color/unsure_text</item>
+        <item name="colorError">@color/error_text</item>
+        <item name="colorOnError">@color/white</item>
+        <item name="colorErrorContainer">@color/error_soft</item>
+        <item name="colorOnErrorContainer">@color/error_text</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorSurfaceVariant">@color/bg</item>
+        <item name="colorOnSurfaceVariant">@color/muted</item>
+        <item name="colorSurfaceInverse">@color/ink</item>
+        <item name="colorOnSurfaceInverse">@color/bg</item>
+        <item name="colorSurfaceBright">@color/surface</item>
+        <item name="colorSurfaceDim">@color/bg</item>
+        <item name="colorSurfaceContainerLowest">@color/surface</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+        <item name="colorSurfaceContainerHighest">@color/surface</item>
+        <item name="colorOutline">@color/ink</item>
+        <item name="colorOutlineVariant">@color/ink</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="colorControlNormal">@color/ink</item>
+        <item name="colorControlActivated">@color/ink</item>
+        <item name="colorControlHighlight">@color/ink_12</item>
+        <item name="android:colorControlHighlight">@color/ink_12</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/muted</item>
+        <item name="android:textColorHighlight">@color/highlight</item>
+        <item name="android:textCursorDrawable">@drawable/cursor_ink</item>
+        <item name="android:textAppearance">@style/TextAppearance.ReadyMY.Body</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="toolbarStyle">@style/Widget.ReadyMY.Toolbar</item>
+        <item name="textInputStyle">@style/Widget.ReadyMY.TextInputLayout</item>
+        <item name="materialSwitchStyle">@style/Widget.ReadyMY.Switch</item>
+        <item name="checkboxStyle">@style/Widget.ReadyMY.CheckBox</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.ReadyMY.Dialog</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.ReadyMY.Dialog</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.ReadyMY.BottomSheet</item>
+        <item name="popupMenuBackground">@drawable/bg_pixel_popup</item>
+        <item name="android:popupMenuStyle">@style/Widget.ReadyMY.PopupMenu</item>
+        <item name="popupMenuStyle">@style/Widget.ReadyMY.PopupMenu</item>
+        <item name="textAppearanceLargePopupMenu">@style/TextAppearance.ReadyMY.PixelMenu</item>
+        <item name="textAppearanceSmallPopupMenu">@style/TextAppearance.ReadyMY.PixelMenu</item>
+        <item name="actionOverflowMenuStyle">@style/Widget.ReadyMY.PopupMenu.Overflow</item>
+    </style>
+
+    <style name="Widget.ReadyMY.PopupMenu" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_pixel_popup</item>
+        <item name="android:popupElevation">0dp</item>
+    </style>
+
+    <!-- Opens below the app bar instead of covering it (and the SOS button). -->
+    <style name="Widget.ReadyMY.PopupMenu.Overflow" parent="Widget.Material3.PopupMenu.Overflow">
+        <item name="android:popupBackground">@drawable/bg_pixel_popup</item>
+        <item name="android:popupElevation">0dp</item>
+        <item name="android:overlapAnchor">false</item>
+        <item name="overlapAnchor">false</item>
+        <item name="android:dropDownVerticalOffset">4dp</item>
+    </style>
+
+    <!-- Dialogs: surface card, 2dp ink border, 16dp corners, no elevation. -->
+    <style name="ThemeOverlay.ReadyMY.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/ink</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="android:backgroundDimAmount">0.45</item>
+        <item name="android:windowElevation">0dp</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/ReadyMY.DialogTitle</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/ReadyMY.DialogBody</item>
+        <item name="buttonBarPositiveButtonStyle">@style/ReadyMY.DialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/ReadyMY.DialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/ReadyMY.DialogButton</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ReadyMY.Shape16</item>
+    </style>
+
+    <style name="ReadyMY.Shape16" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="ReadyMY.DialogTitle" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="android:textAppearance">@style/TextAppearance.ReadyMY.Headline</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="ReadyMY.DialogBody" parent="MaterialAlertDialog.Material3.Body.Text">
+        <item name="android:textAppearance">@style/TextAppearance.ReadyMY.Body</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="ReadyMY.DialogButton" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textAppearance">@style/TextAppearance.ReadyMY.Button</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="rippleColor">@color/ink_12</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <style name="ThemeOverlay.ReadyMY.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.ReadyMY.BottomSheet</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:backgroundDimAmount">0.45</item>
+    </style>
+
+    <style name="Widget.ReadyMY.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="android:background">@drawable/bg_sheet</item>
+        <item name="android:elevation">0dp</item>
+        <item name="shapeAppearance">@null</item>
+        <item name="shapeAppearanceOverlay">@null</item>
+    </style>
+
+    <!-- Full-screen level-up dialog. Navy behind the system bars (needed on Android 8-14, which would otherwise
+         show Material purple); LevelUpDialog makes their icons light. -->
+    <style name="ThemeOverlay.ReadyMY.LevelUpDialog" parent="Theme.Material3.Light.Dialog">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowBackground">@color/ink</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:statusBarColor">@color/ink</item>
+        <item name="android:navigationBarColor">@color/ink</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Dialog</item>
+        <item name="colorControlHighlight">@color/ink_12</item>
+    </style>
+
+    <!-- Plain dialog window used by DialogFragments with custom layouts. -->
+    <style name="ThemeOverlay.ReadyMY.PlainDialog" parent="Theme.Material3.Light.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimAmount">0.45</item>
+        <item name="android:windowElevation">0dp</item>
+        <item name="android:windowMinWidthMajor">90%</item>
+        <item name="android:windowMinWidthMinor">90%</item>
+        <item name="colorControlHighlight">@color/ink_12</item>
+    </style>
+
+    <!-- Full-screen DialogFragment (the go-bag pack sheet): fills the window, slides up. -->
+    <style name="ThemeOverlay.ReadyMY.FullScreenDialog" parent="Theme.ReadyMY">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowAnimationStyle">@style/Animation.Design.BottomSheetDialog</item>
+    </style>
+
+    <!-- Splash screen theme (androidx core-splashscreen), set on SplashActivity in the manifest. Shows Kenyalang, the
+         hornbill mascot, on the app background, then switches to Theme.ReadyMY. On Android 12+ the art sits in a
+         160dp circle; splash_icon insets it so the circle does not crop it.
+         Assignment brief, Task 1a: Splash screen. -->
+    <style name="Theme.ReadyMY.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/icon_sky</item>
+        <item name="postSplashScreenTheme">@style/Theme.ReadyMY</item>
+    </style>
+</resources>

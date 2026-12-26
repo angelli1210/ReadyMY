@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Log in: the sky scene with Kenyalang, "Welcome back", email and password, LOG IN right under the fields,
+     and the link to Create account. LoginActivity shows the errors and the waiting state. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="280dp"
+            android:background="@color/sky">
+
+            <ImageView
+                android:id="@+id/sky"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="20dp"
+                android:contentDescription="ReadyMY"
+                android:importantForAccessibility="yes"
+                android:orientation="horizontal">
+
+                <com.swe401.readymy.ui.common.OutlineTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:importantForAccessibility="no"
+                    android:text="Ready"
+                    android:textAppearance="@style/TextAppearance.ReadyMY.Display"
+                    android:textColor="@color/white"
+                    android:textSize="34sp" />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center_vertical"
+                    android:adjustViewBounds="true"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/logo_my_flag" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/buddy"
+                android:layout_width="160dp"
+                android:layout_height="160dp"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="8dp"
+                android:contentDescription="Kenyalang the hornbill" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="22dp"
+            android:layout_marginEnd="20dp"
+            android:accessibilityHeading="true"
+            android:text="Welcome back" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="20dp"
+            android:fontFamily="@font/dmsans_medium"
+            android:text="Log in to keep your progress."
+            android:textColor="@color/muted"
+            android:textSize="16sp" />
+
+        <include
+            android:id="@+id/email"
+            layout="@layout/view_form_field" />
+
+        <include
+            android:id="@+id/password"
+            layout="@layout/view_form_field" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="28dp"
+            android:layout_marginEnd="20dp">
+
+            <TextView
+                android:id="@+id/logIn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/progress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical|start"
+                android:layout_marginStart="24dp"
+                android:layout_marginBottom="4dp"
+                android:importantForAccessibility="no"
+                android:indeterminate="true"
+                android:visibility="gone"
+                app:indicatorColor="@color/white"
+                app:indicatorSize="22dp"
+                app:trackThickness="3dp"
+                xmlns:app="http://schemas.android.com/apk/res-auto" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/toSignup"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="14dp"
+            android:fontFamily="@font/dmsans_medium"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:textColor="@color/muted"
+            android:textSize="16sp" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ReadyMY">
+
+        <!--
+            The app has seventeen screens. Each one is an Activity in the ui package. Backup is off: the database is
+            not in the backup rules, so a restored phone could hand an old user's saved progress to a new account.
+            SplashActivity is the launcher activity. Its Starting theme shows the system splash screen
+            (the app icon) before SplashActivity opens.
+            Assignment brief, Task 1a: a minimum of five interface screens.
+            Assignment brief, Task 1a: Splash screen.
+        -->
+        <activity
+            android:name=".ui.start.SplashActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.ReadyMY.Starting">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".ui.start.GetStartedActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.home.MainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.learn.DisasterDetailActivity"
+            android:parentActivityName=".ui.home.MainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.quiz.QuizActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.quiz.FixActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.quiz.ResultActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.progress.ProgressActivity"
+            android:parentActivityName=".ui.home.MainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.gobag.ChecklistActivity"
+            android:parentActivityName=".ui.home.MainActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.profile.ProfileActivity"
+            android:parentActivityName=".ui.home.MainActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Assignment 2: log in, sign up, the student's My practice page and the admin page. -->
+        <activity
+            android:name=".ui.auth.LoginActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.auth.SignupActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.practice.MyPracticeActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".ui.practice.PracticeViewActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.practice.EditPracticeQuestionActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.admin.AdminActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.admin.EditLessonActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!--
+            Content Provider (Lecture 9) for the lessons table; LessonRepository reads and writes lessons through it.
+            Lecture 9 says sharing data with other apps is what makes a provider necessary. exported=false keeps the
+            lessons private: only this app can use the provider, and no permission is needed.
+            The authority must be the same text as ReadyMyContract.AUTHORITY (XML cannot use the Kotlin constant).
+        -->
+        <provider
+            android:name=".data.provider.LessonProvider"
+            android:authorities="com.swe401.readymy.provider"
+            android:exported="false" />
+    </application>
+</manifest>

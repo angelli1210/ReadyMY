@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- New / Edit lesson (admin): the editor bar, DISASTER field, HEADING and POINTS (one point per line).
+     EditLessonActivity fills and checks it. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/bar"
+        layout="@layout/view_editor_bar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="28dp">
+
+            <include
+                android:id="@+id/disaster"
+                layout="@layout/view_disaster_field" />
+
+            <include
+                android:id="@+id/heading"
+                layout="@layout/view_form_field" />
+
+            <include
+                android:id="@+id/points"
+                layout="@layout/view_form_field" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home options menu (the three-dot button in the app bar). MainActivity inflates it in onCreateOptionsMenu.
+     Assignment brief, Task 1a: App bar with options menu. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/menu_how"
+        android:title="How ReadyMY works"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/menu_relaxed"
+        android:checkable="true"
+        android:title="Relaxed mode (no timer)"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/menu_call"
+        android:title="Call 999"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/menu_about"
+        android:title="About ReadyMY"
+        app:showAsAction="never" />
+</menu>

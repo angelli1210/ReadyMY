@@ -1,0 +1,80 @@
+<title>ReadyMY Heading Fonts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=Jersey+10&family=Silkscreen:wght@700&family=Tiny5&family=Press+Start+2P&family=Lilita+One&family=Bungee&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:wght@400;500;700&family=Material+Symbols+Rounded:opsz,wght,FILL@24,600,0..1&display=swap">
+<style>
+/* Layout: one card per heading font, each showing the same slice of the Home screen at phone width; cards wrap in a grid. Light-only like the app. */
+:root{
+  color-scheme: light;
+  --page:#DCEBFF; --navy:#0B2A6B; --sky:#1E7BF2; --cloud:#F4F8FF; --orange:#FF7A1A; --orange-dark:#C24E00;
+  --yellow:#FFD21F; --green:#1F8A4C; --muted:#4D5B7A; --haze:#FFB347; --flood:#8FD3FF; --ink:#14141A;
+  --body:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--navy);font-family:var(--body);padding-block:28px 40px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:1200px;margin:0 auto;display:grid;gap:22px}
+header h1{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:28px;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;max-width:70ch;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.card{background:#fff;border:3px solid var(--navy);border-radius:16px;box-shadow:4px 4px 0 var(--navy);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card .name{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 14px;border-bottom:3px solid var(--navy);background:#EEF5FF}
+.card .name b{font-size:15px}
+.card .name span{font-size:12px;color:var(--muted)}
+.card.now .name{background:#FFF4C2}
+.slice{background:var(--cloud);padding:14px;display:grid;gap:12px;container-type:inline-size}
+.ms{font-family:"Material Symbols Rounded";font-weight:600;font-style:normal;font-size:22px;line-height:1;font-variation-settings:"FILL" 1;display:inline-block}
+
+/* the heading row, the way it would be built: title on one line, hint under it */
+.h{font-family:var(--f);font-size:var(--s,22px);line-height:1.05;margin:0;color:var(--navy);letter-spacing:var(--ls,0)}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+.ready{background:#fff;border:3px solid var(--navy);border-radius:12px;box-shadow:3px 3px 0 var(--navy);padding:10px 12px}
+.ready small{font-size:12px;color:var(--muted)}
+.ready .big{font-family:var(--f);font-size:calc(var(--s,22px)*1.3);color:var(--navy);line-height:1.1;letter-spacing:var(--ls,0)}
+.tile{background:var(--haze);border:3px solid var(--navy);border-radius:14px;box-shadow:3px 3px 0 var(--navy);padding:10px 12px;display:flex;align-items:center;gap:10px}
+.tile .ic{width:38px;height:38px;border-radius:10px;background:#fff;border:2.5px solid var(--navy);display:grid;place-items:center;flex:none}
+.tile .t{flex:1;min-width:0}
+.tile .tn{font-family:var(--f);font-size:calc(var(--s,22px)*.9);color:var(--ink);line-height:1.1;letter-spacing:var(--ls,0)}
+.tile .td{font-size:12.5px}
+.btn{text-align:center;background:var(--orange);color:#fff;border:3px solid var(--navy);border-radius:12px;padding:10px;font-family:var(--f);font-size:calc(var(--s,22px)*.85);letter-spacing:calc(var(--ls,0px) + .04em);box-shadow:0 4px 0 var(--navy);text-shadow:0 2px 0 var(--orange-dark)}
+.logo{font-family:var(--f);font-size:calc(var(--s,22px)*1.3);color:#fff;line-height:1;letter-spacing:var(--ls,0);
+  text-shadow:2px 0 0 var(--navy),-2px 0 0 var(--navy),0 2px 0 var(--navy),0 -2px 0 var(--navy),2px 2px 0 var(--navy),-2px 2px 0 var(--navy),2px -2px 0 var(--navy),-2px -2px 0 var(--navy),0 4px 0 var(--navy)}
+.logo i{font-style:normal;color:var(--yellow)}
+.bar{background:var(--sky);padding:10px 14px;border-bottom:3px solid var(--navy)}
+.notes{font-size:13px;color:var(--muted);padding:10px 14px;line-height:1.45;border-top:2px dashed #C5D3EA;margin-top:auto}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Which font for headings?</h1>
+    <p>The same slice of Home in eight fonts. Only headings, big numbers, tile names and buttons use this font; guides and questions stay in the plain reading font. The heading row is also fixed: "Learn about disasters" on one line with the hint under it, instead of squeezed side by side.</p>
+  </header>
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+const FONTS=[
+  {n:"Pixelify Sans",f:"'Pixelify Sans'",s:22,note:"Current mockup. Thin strokes look scratchy at heading size.",now:true},
+  {n:"Jersey 10",f:"'Jersey 10'",s:30,note:"Chunky, tall pixel letters like the icon's lettering. Narrow, so long headings fit on one line."},
+  {n:"Silkscreen",f:"'Silkscreen'",s:19,note:"Classic blocky pixel, all capitals feel. Wide; long headings wrap."},
+  {n:"Tiny5",f:"'Tiny5'",s:24,note:"Small, neat pixel font. Clean but less bold."},
+  {n:"Press Start 2P",f:"'Press Start 2P'",s:14,ls:"-0.5px",note:"Arcade look. Very wide and hard to read in longer words."},
+  {n:"Lilita One",f:"'Lilita One'",s:24,note:"Not pixel: round, bold game-style font. Matches the icon's chunky feel and reads easily."},
+  {n:"Bungee",f:"'Bungee'",s:19,note:"Not pixel: blocky sign lettering, all capitals. Strong but loud."},
+  {n:"Bricolage Grotesque",f:"'Bricolage Grotesque'",s:23,note:"The app's current heading font, for comparison."}
+];
+const grid=document.getElementById("grid");
+FONTS.forEach(x=>{
+  const c=document.createElement("section");c.className="card"+(x.now?" now":"");
+  c.style.setProperty("--f",x.f+",system-ui,sans-serif");c.style.setProperty("--s",x.s+"px");if(x.ls)c.style.setProperty("--ls",x.ls);
+  c.innerHTML=`<div class="name"><b></b><span>${x.now?"in the mockup now":"Google Fonts, free"}</span></div>
+  <div class="bar"><div class="logo">Ready<i>MY</i></div></div>
+  <div class="slice">
+    <div class="ready"><small>Hi, Aina</small><div class="big">48% ready</div></div>
+    <div><p class="h">Learn about disasters</p><div class="hint">Pick one, then take the quiz</div></div>
+    <div class="tile"><span class="ic"><span class="ms">foggy</span></span><div class="t"><div class="tn">Haze</div><div class="td">Smoke and air quality</div></div></div>
+    <div class="btn">START</div>
+  </div><div class="notes"></div>`;
+  c.querySelector(".name b").textContent=x.n;c.querySelector(".notes").textContent=x.note;
+  grid.appendChild(c);
+});
+</script>

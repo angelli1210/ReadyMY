@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared sizes and spacing. -->
+<resources>
+    <dimen name="space_4">4dp</dimen>
+    <dimen name="space_8">8dp</dimen>
+    <dimen name="space_12">12dp</dimen>
+    <dimen name="space_16">16dp</dimen>
+    <dimen name="space_24">24dp</dimen>
+    <dimen name="space_32">32dp</dimen>
+
+    <dimen name="sticker_stroke">2.5dp</dimen>
+    <dimen name="shadow_tile">4dp</dimen>
+    <dimen name="shadow_press">5dp</dimen>
+    <dimen name="sticker_radius">16dp</dimen>
+
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="option_min_height">56dp</dimen>
+    <dimen name="touch_target">48dp</dimen>
+    <dimen name="side_padding">16dp</dimen>
+    <dimen name="bottom_bar_height">84dp</dimen>
+    <dimen name="display_text">32sp</dimen>
+</resources>

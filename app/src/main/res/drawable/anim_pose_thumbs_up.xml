@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android" android:oneshot="false">
+    <item android:drawable="@drawable/pose_thumbs_up" android:duration="3820" />
+    <item android:drawable="@drawable/pose_thumbs_up_half" android:duration="70" />
+    <item android:drawable="@drawable/pose_thumbs_up_closed" android:duration="140" />
+    <item android:drawable="@drawable/pose_thumbs_up_half" android:duration="70" />
+</animation-list>

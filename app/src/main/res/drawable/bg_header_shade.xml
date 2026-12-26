@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Darkens the top of the Kuala Lumpur skyline header so the white wordmark and chips stay readable. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="270"
+        android:centerY="0.3"
+        android:startColor="#990B2A6B"
+        android:centerColor="#000B2A6B"
+        android:endColor="#000B2A6B" />
+</shape>

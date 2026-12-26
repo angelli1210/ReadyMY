@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReadyMY · Design case study</title>
+<meta name="description" content="How ReadyMY, an offline Android app that teaches Malaysian students disaster preparedness, was designed: style journey, pixel design system, mascot, screens and data model.">
+<meta property="og:title" content="ReadyMY · Design case study">
+<meta property="og:description" content="A pixel-game design system on white paper, a hornbill that grows, and 22 screens.">
+<link rel="icon" href="site/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Jersey+10&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0B2A6B; --muted: #4D5B7A; --page: #F4F8FF; --paper: #FFFFFF;
+    --orange: #E05A00; --orange-lip: #8F3A00; --yellow: #FFD21F; --sky: #1E7BF2; --sky-dark: #0B5BD3;
+    --green: #1F7A4D; --green-soft: #D7F5E3; --red: #D64545; --red-soft: #FDE2E1; --line: #E3E7EF;
+    --px: 18.6667px;              /* one Jersey 10 grid unit */
+    --b: 3px;                     /* panel border, one art pixel */
+    --wrap: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 400 17px/1.6 "DM Sans", system-ui, sans-serif; }
+  img { max-width: 100%; display: block; }
+  a { color: var(--sky-dark); }
+  .pix { font-family: "Jersey 10", "DM Sans", sans-serif; font-weight: 400; letter-spacing: 0; line-height: 1; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+  section { padding: 88px 0; scroll-margin-top: 68px; }
+  section + section { border-top: 1px solid var(--line); }
+  h1, h2, h3 { margin: 0; }
+  h2 { font: 400 calc(var(--px) * 3)/1 "Jersey 10", sans-serif; margin-bottom: 12px; }
+  h3 { font: 700 20px/1.3 "DM Sans", sans-serif; margin-bottom: 6px; }
+  .lead { color: var(--muted); max-width: 680px; margin: 0 0 40px; font-size: 19px; }
+  .eyebrow { display: inline-block; background: var(--yellow); padding: 6px 10px 4px; font-size: calc(var(--px) * 1.5); margin-bottom: 18px; }
+  :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+
+  /* The app's one panel: one-pixel navy border, stepped corners, hard drop edge. Box shadows with no
+     spread leave the four corner pixels empty, which gives the stepped notch without images. */
+  .panel {
+    background: var(--paper);
+    box-shadow:
+      0 calc(var(--b) * -1) 0 0 var(--ink), 0 var(--b) 0 0 var(--ink),
+      calc(var(--b) * -1) 0 0 0 var(--ink), var(--b) 0 0 0 var(--ink),
+      0 calc(var(--b) * 3) 0 0 var(--ink);
+    margin: var(--b) var(--b) calc(var(--b) * 4);
+    padding: 22px;
+  }
+
+  /* Primary button with a lip that collapses when pressed. */
+  .btn {
+    --lip: 6px; --face: var(--orange); --edge: var(--orange-lip); --text: #fff;
+    display: inline-flex; align-items: center; gap: 10px; cursor: pointer; border: 0; text-decoration: none;
+    font: 400 calc(var(--px) * 1.5)/1 "Jersey 10", sans-serif; color: var(--text); background: var(--face);
+    padding: 14px 22px 12px; margin: var(--b) var(--b) calc(var(--lip) + var(--b));
+    box-shadow:
+      0 calc(var(--b) * -1) 0 0 var(--ink), 0 var(--b) 0 0 var(--ink),
+      calc(var(--b) * -1) 0 0 0 var(--ink), var(--b) 0 0 0 var(--ink),
+      0 calc(var(--lip) + var(--b)) 0 0 var(--ink), 0 var(--lip) 0 0 var(--edge);
+    transition: transform .06s steps(2), box-shadow .06s steps(2);
+  }
+  .btn:active, .btn.is-pressed { transform: translateY(calc(var(--lip) - 2px)); --lip: 2px; }
+  .btn.ghost { --face: var(--paper); --edge: #C9D3E6; --text: var(--ink); }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* Raised yellow tab. */
+  .tabs { display: flex; gap: 0; flex-wrap: wrap; margin: 0 0 28px; box-shadow: 0 0 0 var(--b) var(--ink); width: fit-content; background: var(--paper); }
+  .tab { font: 400 calc(var(--px) * 1.5)/1 "Jersey 10", sans-serif; color: var(--ink); background: var(--paper); border: 0; padding: 12px 20px 10px; cursor: pointer; }
+  .tab + .tab { box-shadow: inset var(--b) 0 0 var(--ink); }
+  .tab[aria-selected="true"] { background: var(--yellow); }
+
+  /* Header */
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: var(--b) solid var(--ink); }
+  .top .wrap { display: flex; align-items: center; gap: 24px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-size: calc(var(--px) * 1.5); }
+  .brand img { width: 36px; height: 36px; image-rendering: pixelated; }
+  .top nav { display: flex; gap: 18px; margin-left: auto; }
+  .top nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px; }
+  .top nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 860px) { .top nav { display: none; } .top .gh { margin-left: auto; } }
+
+  /* Hero */
+  .hero { padding: 72px 0 96px; background: var(--paper); }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+  .hero h1 { font: 400 calc(var(--px) * 5)/.9 "Jersey 10", sans-serif; margin-bottom: 18px; }
+  .hero p.tag { font-size: 21px; color: var(--muted); margin: 0 0 30px; max-width: 520px; }
+  .hero .ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 30px; }
+  .facts { display: flex; gap: 28px; flex-wrap: wrap; padding: 0; margin: 0; list-style: none; }
+  .facts b { display: block; font: 400 calc(var(--px) * 2)/1 "Jersey 10", sans-serif; }
+  .facts span { color: var(--muted); font-size: 14px; }
+  .stage { position: relative; background: url(site/kl_noon.webp) center bottom / cover; padding: 40px 0 0; display: flex; justify-content: center; box-shadow: 0 0 0 var(--b) var(--ink), 0 calc(var(--b) * 4) 0 0 var(--ink); }
+  .phone { width: 260px; background: #0B1B3F; padding: 10px 10px 0; border-radius: 30px 30px 0 0; }
+  .phone img { border-radius: 22px 22px 0 0; }
+  .blink { position: absolute; left: -12px; bottom: 0; width: 150px; aspect-ratio: 384 / 400; }
+  .blink img { position: absolute; inset: 0; width: 100%; image-rendering: auto; }
+  .blink .half, .blink .closed { opacity: 0; animation: 4.3s infinite step-end; }
+  .blink .half { animation-name: half; }
+  .blink .closed { animation-name: closed; }
+  @keyframes half { 0% { opacity: 0 } 93.4% { opacity: 1 } 95.1% { opacity: 0 } 98.4% { opacity: 1 } 100% { opacity: 0 } }
+  @keyframes closed { 0% { opacity: 0 } 95.1% { opacity: 1 } 98.4% { opacity: 0 } }
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+    .hero h1 { font-size: calc(var(--px) * 4); }
+    .blink { width: 110px; }
+  }
+
+  /* Brief */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grid3 p { margin: 0; color: var(--muted); }
+  @media (max-width: 860px) { .grid3 { grid-template-columns: 1fr; } }
+
+  /* Journey */
+  .journey { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+  .step { display: grid; grid-template-columns: 180px 1fr 1.1fr; gap: 28px; align-items: center; }
+  .step .when { font-size: calc(var(--px) * 1.5); }
+  .step .when small { display: block; font-family: "DM Sans", sans-serif; font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .step p { margin: 0; color: var(--muted); }
+  .step figure { margin: 0; }
+  .strip { display: flex; gap: 10px; align-items: flex-end; }
+  .strip img { flex: 1 1 0; min-width: 0; }
+  .icons { display: flex; gap: 14px; flex-wrap: wrap; }
+  .icon-anim { width: 72px; height: 72px; background-size: 288px 72px; background-repeat: no-repeat; image-rendering: pixelated; }
+  .icon-anim.fire { background-image: url(design/anim-assets/icons/fire_strip.png); animation: frames4 .44s steps(4) infinite; }
+  .icon-anim.flood { background-image: url(design/anim-assets/icons/flood_strip.png); animation: frames4 .64s steps(4) infinite; }
+  .icon-anim.haze { background-image: url(design/anim-assets/icons/haze_strip.png); animation: frames4 .88s steps(4) infinite; }
+  .icon-anim.landslide { background-image: url(design/anim-assets/icons/landslide_strip.png); animation: frames4 .52s steps(4) infinite; }
+  .icon-anim.earthquake { background-image: url(design/anim-assets/icons/earthquake_strip.png); animation: quake 1.11s infinite step-end; }
+  @keyframes frames4 { to { background-position: -288px 0; } }
+  @keyframes quake { 0% { background-position: 0 0 } 81.1% { background-position: -72px 0 } 87.4% { background-position: -144px 0 } 93.7% { background-position: -216px 0 } }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .duo img { aspect-ratio: 3 / 4; object-fit: cover; object-position: top; box-shadow: 0 0 0 2px var(--ink); }
+  @media (max-width: 860px) { .step { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+
+  /* System */
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 48px; }
+  .specimen-pix { font-size: calc(var(--px) * 3); margin: 6px 0 10px; }
+  .specimen-sans { font-size: 26px; font-weight: 500; margin: 14px 0 12px; line-height: 1.25; }
+  .rules p { margin: 0; color: var(--muted); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px; margin-bottom: 48px; }
+  .swatch { text-align: left; cursor: pointer; border: 0; padding: 0; font: inherit; color: inherit; }
+  .swatch .chip { height: 84px; }
+  .swatch .meta { padding: 12px 14px 14px; }
+  .swatch .meta b { display: block; font-size: 15px; }
+  .swatch .meta code { font-size: 13px; color: var(--muted); }
+  .components { display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; align-items: start; }
+  .demo-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin: 10px 0 18px; }
+  .note { font-size: 14px; color: var(--muted); }
+  /* Mini quiz, built from the app's own question */
+  .q-head { background: var(--sky-dark); color: #fff; padding: 16px 18px; margin: -22px -22px 18px; }
+  .q-head .chip { display: inline-block; background: var(--yellow); color: var(--ink); padding: 4px 8px 2px; font-size: var(--px); margin-bottom: 10px; }
+  .q-head p { margin: 0; font-weight: 700; font-size: 18px; line-height: 1.4; }
+  .answer { display: flex; justify-content: space-between; align-items: center; width: 100%; font: 500 17px "DM Sans", sans-serif; color: var(--ink); background: var(--paper); border: 0; padding: 14px 16px; cursor: pointer; text-align: left;
+    box-shadow: 0 0 0 var(--b) var(--ink), 0 calc(var(--b) * 2) 0 var(--b) var(--ink); margin-bottom: 18px; }
+  .answer[data-state="right"] { background: var(--green-soft); }
+  .answer[data-state="wrong"] { background: var(--red-soft); }
+  .answer .mark { font: 400 var(--px) "Jersey 10", sans-serif; }
+  .feedback { background: var(--green-soft); color: #1B5E3A; padding: 14px 16px; margin: 4px -22px -22px; display: none; }
+  .feedback.show { display: block; }
+  .feedback.bad { background: var(--red-soft); color: #9B1C1C; }
+  .feedback b { font: 400 calc(var(--px) * 1.5)/1 "Jersey 10", sans-serif; display: block; margin-bottom: 6px; }
+  @media (max-width: 860px) { .rules, .components { grid-template-columns: 1fr; } }
+
+  /* Kenyalang */
+  .sprites { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 22px; }
+  .sprite { text-align: center; }
+  .sprite img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+  .sprite .pix { font-size: calc(var(--px) * 1.5); margin-top: 8px; }
+  .sprite small { color: var(--muted); font-size: 14px; }
+  .clay { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+  .clay p { margin: 0; color: var(--muted); }
+  @media (max-width: 860px) { .clay { grid-template-columns: 1fr; } }
+
+  /* Screens */
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px; }
+  .shot { border: 0; padding: 0; background: none; cursor: zoom-in; text-align: left; font: inherit; color: inherit; }
+  .shot img { width: 100%; box-shadow: 0 0 0 var(--b) var(--ink), 0 calc(var(--b) * 3) 0 var(--b) var(--ink); }
+  .shot span { display: block; margin-top: 14px; font-size: 14px; font-weight: 500; }
+  .shot[hidden] { display: none; }
+  dialog { border: 0; padding: 0; background: transparent; max-height: 92vh; }
+  dialog::backdrop { background: rgba(11, 27, 63, .78); }
+  dialog img { max-height: 86vh; width: auto; box-shadow: 0 0 0 var(--b) var(--ink); }
+  dialog .cap { color: #fff; margin-top: 10px; text-align: center; }
+
+  /* Clips */
+  .clips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+  .clip figure { margin: 0; }
+  .clip img { width: 100%; box-shadow: 0 0 0 var(--b) var(--ink); }
+  .clip figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  .clip .pix { font-size: calc(var(--px) * 1.5); display: block; color: var(--ink); margin-bottom: 4px; }
+  @media (max-width: 960px) { .clips { grid-template-columns: repeat(5, 70%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; } .clip { scroll-snap-align: start; } }
+
+  /* Mockups */
+  .mocks { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
+  .mock { display: block; text-decoration: none; color: inherit; }
+  .mock .pix { font-size: calc(var(--px) * 1.5); color: var(--ink); }
+  .mock p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+  .mock:hover .panel { background: #FFF8D6; }
+
+  /* Data */
+  .data { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: start; }
+  .data table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .data th, .data td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .data th { font: 400 var(--px) "Jersey 10", sans-serif; }
+  .data code { font-size: 14px; }
+  .flows { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+  .flows a img { width: 100%; box-shadow: 0 0 0 2px var(--ink); background: #fff; aspect-ratio: 3 / 4; object-fit: contain; padding: 6px; }
+  @media (max-width: 860px) { .data { grid-template-columns: 1fr; } }
+
+  /* Made / footer */
+  .made { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .made p { margin: 0 0 12px; color: var(--muted); }
+  @media (max-width: 860px) { .made { grid-template-columns: 1fr; } }
+  footer { background: var(--ink); color: #DCE6FA; padding: 36px 0; font-size: 14px; }
+  footer a { color: #fff; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .icon-anim, .blink img { animation: none !important; }
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand pix" href="#top"><img src="site/icon-192.png" alt="">ReadyMY</a>
+    <nav aria-label="Sections">
+      <a href="#journey">Journey</a><a href="#system">Design system</a><a href="#kenyalang">Kenyalang</a>
+      <a href="#screens">Screens</a><a href="#mockups">Mockups</a><a href="#data">Data</a>
+    </nav>
+    <a class="btn ghost gh" href="https://github.com/angelli1210/ReadyMY">Code</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow pix">Design case study</span>
+        <h1>ReadyMY</h1>
+        <p class="tag">An offline Android app that teaches Malaysian high-school students how to get ready for floods, haze, landslides, fires and earthquakes, with a hornbill that grows as they learn.</p>
+        <div class="ctas">
+          <a class="btn" href="https://github.com/angelli1210/ReadyMY/releases/latest">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3h2v9l3-3 1.5 1.5L12 16l-5.5-5.5L8 9l3 3zM4 18h16v3H4z"/></svg>Download APK</a>
+          <a class="btn ghost" href="#screens">See the screens</a>
+        </div>
+        <ul class="facts">
+          <li><b>22</b><span>screens</span></li>
+          <li><b>5</b><span>disasters</span></li>
+          <li><b>88</b><span>unit tests</span></li>
+          <li><b>0</b><span>permissions</span></li>
+        </ul>
+      </div>
+      <div class="stage" aria-label="The quiz screen, playing">
+        <div class="phone"><img src="docs/gifs/3-quiz.gif" width="240" alt="A student answers a haze quiz: right answers turn green and Kenyalang reacts."></div>
+        <div class="blink" aria-hidden="true">
+          <img src="site/anim/adult_open.webp" alt="">
+          <img class="half" src="site/anim/adult_half.webp" alt="">
+          <img class="closed" src="site/anim/adult_closed.webp" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="brief">
+    <div class="wrap">
+      <h2>The brief</h2>
+      <p class="lead">A disaster app for teenagers has two jobs that pull against each other: the safety facts must be easy to read, and the app must be fun enough to open again next week.</p>
+      <div class="grid3">
+        <div class="panel"><h3>Who</h3><p>Malaysian secondary-school students, on their own phones. The app works fully offline and asks for no permissions.</p></div>
+        <div class="panel"><h3>What</h3><p>Five local disasters, each with a step-by-step guide, flip cards, short official videos and a five-question quiz.</p></div>
+        <div class="panel"><h3>Why come back</h3><p>XP, streaks and badges, and Kenyalang the hornbill, who grows from Baby to Ranger and earns one piece of safety gear per badge.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey">
+    <div class="wrap">
+      <h2>How the look changed</h2>
+      <p class="lead">Four stages in about six weeks, each built on the one before.</p>
+      <ol class="journey">
+        <li class="step">
+          <div class="when pix">1 · Sticker<small>19–20 Oct</small></div>
+          <p>The first build used soft sticker cards, rounded tiles and a clay-style mascot.</p>
+          <figure><img src="design/buddy/_contact_stages.png" loading="lazy" alt="The clay-style Kenyalang in four growth stages."></figure>
+        </li>
+        <li class="step">
+          <div class="when pix">2 · Pixel game<small>26–27 Oct</small></div>
+          <p>Kenyalang and the icons were redrawn as pixel sprites, and every screen moved to a game style: a HUD strip, XP and streak counters, pixel hearts on answers.</p>
+          <figure class="strip">
+            <img src="site/kenyalang/01_baby.webp" loading="lazy" alt="Pixel Kenyalang, Baby stage.">
+            <img src="site/kenyalang/02_youth.webp" loading="lazy" alt="Youth stage.">
+            <img src="site/kenyalang/03_adult.webp" loading="lazy" alt="Adult stage.">
+            <img src="site/kenyalang/04_ranger.webp" loading="lazy" alt="Ranger stage.">
+          </figure>
+        </li>
+        <li class="step">
+          <div class="when pix">3 · Motion<small>10 Nov</small></div>
+          <p>Kenyalang blinks every four to five seconds and the disaster icons loop four-frame animations. Only the eye or the moving part changes, checked pixel by pixel by a script.</p>
+          <figure class="icons" aria-label="The five animated disaster icons">
+            <div class="icon-anim flood" role="img" aria-label="Flood"></div>
+            <div class="icon-anim haze" role="img" aria-label="Haze"></div>
+            <div class="icon-anim landslide" role="img" aria-label="Landslide"></div>
+            <div class="icon-anim fire" role="img" aria-label="Fire"></div>
+            <div class="icon-anim earthquake" role="img" aria-label="Earthquake"></div>
+          </figure>
+        </li>
+        <li class="step">
+          <div class="when pix">4 · Game kit on white<small>Late Nov</small></div>
+          <p>Accounts, practice questions and admin screens are mostly forms and lists. Reading areas went back to plain white, and only what you tap or score kept the pixel chrome.</p>
+          <figure class="duo">
+            <img src="site/screens/03-create-account.webp" loading="lazy" alt="Create account screen on white with pixel role tiles.">
+            <img src="site/screens/17-admin-users.webp" loading="lazy" alt="Admin users list with pixel tabs and badges.">
+          </figure>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="system">
+    <div class="wrap">
+      <h2>The design system</h2>
+      <p class="lead">A handheld RPG on white paper. Everything on this page is built with the same rules in HTML and CSS, so you can try them.</p>
+
+      <div class="rules">
+        <div class="panel">
+          <h3>Pixel font: things you tap or score</h3>
+          <div class="specimen-pix pix">START QUIZ +20 XP</div>
+          <p>Jersey 10, only at whole multiples of its pixel grid, never faux-bold, never letter-spaced.</p>
+        </div>
+        <div class="panel">
+          <h3>Plain font: things you read or type</h3>
+          <div class="specimen-sans">Just 15 cm of moving water can knock you down.</div>
+          <p>DM Sans for guides, questions, explanations and every form field.</p>
+        </div>
+      </div>
+
+      <h3>Colour has one meaning each</h3>
+      <p class="note" id="copy-note" aria-live="polite">Click a swatch to copy its hex.</p>
+      <div class="swatches">
+        <button class="swatch panel" style="padding:0" data-hex="#E05A00"><div class="chip" style="background:#E05A00"></div><div class="meta"><b>Main action</b><code>#E05A00</code></div></button>
+        <button class="swatch panel" style="padding:0" data-hex="#FFD21F"><div class="chip" style="background:#FFD21F"></div><div class="meta"><b>You are here</b><code>#FFD21F</code></div></button>
+        <button class="swatch panel" style="padding:0" data-hex="#1E7BF2"><div class="chip" style="background:#1E7BF2"></div><div class="meta"><b>Game space</b><code>#1E7BF2</code></div></button>
+        <button class="swatch panel" style="padding:0" data-hex="#0B2A6B"><div class="chip" style="background:#0B2A6B"></div><div class="meta"><b>Ink and borders</b><code>#0B2A6B</code></div></button>
+        <button class="swatch panel" style="padding:0" data-hex="#1F7A4D"><div class="chip" style="background:#1F7A4D"></div><div class="meta"><b>Right answer</b><code>#1F7A4D</code></div></button>
+        <button class="swatch panel" style="padding:0" data-hex="#D64545"><div class="chip" style="background:#D64545"></div><div class="meta"><b>Wrong answer</b><code>#D64545</code></div></button>
+      </div>
+
+      <div class="components">
+        <div>
+          <h3>One panel, one button</h3>
+          <p class="note">The panel's border is one art pixel with stepped corners and a hard drop edge. No rounded corners, no blur shadows. The button's lip collapses when you press it.</p>
+          <div class="demo-row">
+            <button class="btn" type="button">Press me</button>
+            <button class="btn ghost" type="button">Secondary</button>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Tab demo">
+            <button class="tab" role="tab" aria-selected="true">Users 3</button>
+            <button class="tab" role="tab" aria-selected="false">Lessons 15</button>
+          </div>
+        </div>
+        <div class="panel" id="mini-quiz">
+          <div class="q-head"><span class="chip pix">Haze · True or false</span><p>When the Air Pollutant Index (API) is over 100, schools stop outdoor activities.</p></div>
+          <button class="answer" data-right="true">True <span class="mark"></span></button>
+          <button class="answer" data-right="false">False <span class="mark"></span></button>
+          <div class="feedback" role="status"><b class="pix"></b><span>Answer: True. Over 100 the air is Unhealthy, so outdoor lessons and activities at school stop.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kenyalang">
+    <div class="wrap">
+      <h2>Kenyalang</h2>
+      <p class="lead">The rhinoceros hornbill is a symbol of Malaysia, and Sarawak is called the Land of the Hornbills. Kenyalang is its Iban name. The mascot shows the student's progress: one level per 100 XP, four growth stages, and one piece of gear per badge.</p>
+      <div class="tabs" role="tablist" aria-label="Kenyalang sets" id="kenya-tabs">
+        <button class="tab" role="tab" aria-selected="true" data-set="grow">Growth</button>
+        <button class="tab" role="tab" aria-selected="false" data-set="gear">Gear</button>
+        <button class="tab" role="tab" aria-selected="false" data-set="pose">Poses</button>
+      </div>
+      <div class="sprites" id="sprites"></div>
+      <div class="clay">
+        <img src="design/buddy/reference_growth_and_gear.png" loading="lazy" alt="The original clay-style reference sheet with growth stages and gear.">
+        <p>The first Kenyalang was a clay-style render made with AI image generation. The app uses a set of 12 pixel sprites based on it, animated by scripts that change only the eye or the moving wing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <h2>Screens</h2>
+      <p class="lead">22 screens from the finished app. The accounts are test accounts. Click any screen to see it full size.</p>
+      <div class="tabs" role="tablist" aria-label="Filter screens" id="shot-tabs">
+        <button class="tab" role="tab" aria-selected="true" data-g="all">All 22</button>
+        <button class="tab" role="tab" aria-selected="false" data-g="start">Start</button>
+        <button class="tab" role="tab" aria-selected="false" data-g="student">Student</button>
+        <button class="tab" role="tab" aria-selected="false" data-g="admin">Admin</button>
+      </div>
+      <div class="shots" id="shots"></div>
+    </div>
+  </section>
+
+  <section id="clips">
+    <div class="wrap">
+      <h2>In motion</h2>
+      <p class="lead">Cut from the demo video, at 2x speed.</p>
+      <div class="clips">
+        <div class="clip"><figure><img src="docs/gifs/1-sign-up.gif" loading="lazy" alt="Signing up: form checks and the role choice."><figcaption><span class="pix">Sign up</span>Form checks and the one-time Admin role.</figcaption></figure></div>
+        <div class="clip"><figure><img src="docs/gifs/2-learn.gif" loading="lazy" alt="The haze guide and flip cards."><figcaption><span class="pix">Learn</span>Guide, flip cards, a full round earns XP.</figcaption></figure></div>
+        <div class="clip"><figure><img src="docs/gifs/3-quiz.gif" loading="lazy" alt="A five-question quiz with feedback."><figcaption><span class="pix">Quiz</span>Instant feedback, streaks, a badge.</figcaption></figure></div>
+        <div class="clip"><figure><img src="docs/gifs/4-practice.gif" loading="lazy" alt="Adding, editing and deleting a practice question."><figcaption><span class="pix">My practice</span>A student's own questions.</figcaption></figure></div>
+        <div class="clip"><figure><img src="docs/gifs/5-admin.gif" loading="lazy" alt="The admin users list and a role change."><figcaption><span class="pix">Admin</span>Users, lessons, role changes.</figcaption></figure></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mockups">
+    <div class="wrap">
+      <h2>Mockups</h2>
+      <p class="lead">The style tests behind stage 2, as interactive HTML. Each opens in a new tab.</p>
+      <div class="mocks">
+        <a class="mock" href="design/mockups/home-pixel-compare.html" target="_blank" rel="noopener"><div class="panel"><div class="pix">Sticker vs pixel</div><p>Home in the first sticker style next to Home with pixel accents.</p></div></a>
+        <a class="mock" href="design/mockups/home-rpg.html" target="_blank" rel="noopener"><div class="panel"><div class="pix">Retro RPG skin</div><p>The hornbill in a dialogue box, menus like an old handheld game.</p></div></a>
+        <a class="mock" href="design/mockups/home-indie.html" target="_blank" rel="noopener"><div class="panel"><div class="pix">Indie touch</div><p>A softer pixel direction for Home.</p></div></a>
+        <a class="mock" href="design/mockups/thumb-style.html" target="_blank" rel="noopener"><div class="panel"><div class="pix">In the icon's style</div><p>The whole app redrawn in the style of the pixel app icon.</p></div></a>
+        <a class="mock" href="design/mockups/heading-fonts.html" target="_blank" rel="noopener"><div class="panel"><div class="pix">Heading fonts</div><p>Which pixel font for titles.</p></div></a>
+        <a class="mock" href="design/mockups/body-fonts.html" target="_blank" rel="noopener"><div class="panel"><div class="pix">Body fonts</div><p>Body text that sits well next to pixel headings.</p></div></a>
+        <a class="mock" href="design/mockups/start-flow.html" target="_blank" rel="noopener"><div class="panel"><div class="pix">First launch</div><p>The splash screen flowing into the welcome screen.</p></div></a>
+        <a class="mock" href="design/mockups/quiz-anim.html" target="_blank" rel="noopener"><div class="panel"><div class="pix">Right and wrong</div><p>Answer feedback with motion.</p></div></a>
+        <a class="mock" href="design/mockups/quiz-heart.html" target="_blank" rel="noopener"><div class="panel"><div class="pix">Heart cursor</div><p>Three options for marking the picked answer.</p></div></a>
+        <a class="mock" href="design/mockups/mistakes-flow.html" target="_blank" rel="noopener"><div class="panel"><div class="pix">Fix your mistakes</div><p>What happens after a wrong answer.</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="data">
+    <div class="wrap">
+      <h2>Data behind the screens</h2>
+      <p class="lead">One SQLite file through Room, four tables, and foreign keys that decide what happens when an account is deleted.</p>
+      <div class="data">
+        <div class="panel">
+          <table>
+            <thead><tr><th>Table</th><th>Holds</th><th>Owner deleted</th></tr></thead>
+            <tbody>
+              <tr><td><code>users</code></td><td>name, email, salted PBKDF2 hash, role</td><td></td></tr>
+              <tr><td><code>lessons</code></td><td>guide steps per disaster</td><td>kept, author set to empty</td></tr>
+              <tr><td><code>practice_questions</code></td><td>a student's own questions</td><td>deleted too</td></tr>
+              <tr><td><code>quiz_results</code></td><td>disaster, score out of 5, date</td><td>deleted too</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <a href="docs/diagrams/erd.png" target="_blank" rel="noopener"><img src="docs/diagrams/erd.png" loading="lazy" alt="Entity-relationship diagram of the four tables." style="box-shadow:0 0 0 3px var(--ink);background:#fff"></a>
+      </div>
+      <div class="flows">
+        <a href="docs/diagrams/flow-1-login.png" target="_blank" rel="noopener"><img src="docs/diagrams/flow-1-login.png" loading="lazy" alt="Flowchart: log in and sign up."></a>
+        <a href="docs/diagrams/flow-4a-quiz-questions.png" target="_blank" rel="noopener"><img src="docs/diagrams/flow-4a-quiz-questions.png" loading="lazy" alt="Flowchart: taking a quiz."></a>
+        <a href="docs/diagrams/flow-5-practice.png" target="_blank" rel="noopener"><img src="docs/diagrams/flow-5-practice.png" loading="lazy" alt="Flowchart: my practice questions."></a>
+        <a href="docs/diagrams/flow-6a-admin-users.png" target="_blank" rel="noopener"><img src="docs/diagrams/flow-6a-admin-users.png" loading="lazy" alt="Flowchart: admin users."></a>
+      </div>
+      <p class="note" style="margin-top:16px">All eight flowcharts and their draw.io sources: <a href="https://github.com/angelli1210/ReadyMY/tree/main/docs">docs on GitHub</a>.</p>
+    </div>
+  </section>
+
+  <section id="made">
+    <div class="wrap">
+      <h2>How it was made</h2>
+      <div class="made">
+        <div>
+          <p>ReadyMY started as a university Android course project in 2026. I set the requirements, chose the design direction, made the decisions on screens and data, and reviewed and tested every feature.</p>
+          <p>Much of the code was written with an AI coding assistant (Claude Code) under that direction, and Kenyalang's artwork was made with AI image generation.</p>
+        </div>
+        <div>
+          <p><b>Stack:</b> Kotlin, XML layouts with View Binding, Room on SQLite, a Content Provider, PBKDF2 passwords, minSdk 26.</p>
+          <p><b>Credits:</b> Jersey 10 and DM Sans (SIL Open Font License), Material Symbols (Apache 2.0). Safety facts and videos come from official Malaysian agencies.</p>
+          <a class="btn" href="https://github.com/angelli1210/ReadyMY">Read the code</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">ReadyMY · © 2026 angelli1210 · <a href="https://github.com/angelli1210/ReadyMY">github.com/angelli1210/ReadyMY</a></div></footer>
+
+<dialog id="viewer" aria-label="Screen viewer"><img alt=""><div class="cap"></div></dialog>
+
+<script>
+  // Screens: one list drives the grid, the filter tabs and the viewer.
+  const SCREENS = [
+    ["01-get-started", "Get started", "start"], ["02-log-in", "Log in", "start"], ["03-create-account", "Create account", "start"],
+    ["04-home", "Home", "student"], ["05-go-bag", "Go-bag", "student"], ["06-badges", "Badges", "student"],
+    ["07-profile", "Profile", "student"], ["08-disaster-guide", "Disaster guide", "student"], ["09-disaster-cards", "Flip cards", "student"],
+    ["10-disaster-videos", "Videos", "student"], ["11-quiz", "Quiz", "student"], ["12-quiz-done", "Quiz done", "student"],
+    ["13-result", "Result", "student"], ["14-my-practice", "My practice", "student"], ["15-view-question", "View question", "student"],
+    ["16-edit-question", "Edit question", "student"], ["17-admin-users", "Admin: users", "admin"], ["18-admin-role-dialog", "Change role", "admin"],
+    ["19-admin-delete-user", "Delete user", "admin"], ["20-admin-lessons", "Admin: lessons", "admin"], ["21-edit-lesson", "Edit lesson", "admin"],
+    ["22-delete-lesson", "Delete lesson", "admin"],
+  ];
+  const shots = document.getElementById("shots");
+  const viewer = document.getElementById("viewer");
+  for (const [file, label, group] of SCREENS) {
+    const b = document.createElement("button");
+    b.className = "shot"; b.dataset.g = group; b.type = "button";
+    b.innerHTML = `<img src="site/screens/${file}.webp" loading="lazy" width="432" height="960" alt="${label} screen"><span>${label}</span>`;
+    b.addEventListener("click", () => {
+      viewer.querySelector("img").src = `docs/screens/${file}.png`;
+      viewer.querySelector("img").alt = `${label} screen, full size`;
+      viewer.querySelector(".cap").textContent = label;
+      viewer.showModal();
+    });
+    shots.append(b);
+  }
+  viewer.addEventListener("click", () => viewer.close());
+
+  // Tabs: one selected per group.
+  function wireTabs(list, onPick) {
+    list.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+      list.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t ? "true" : "false"));
+      onPick && onPick(t);
+    }));
+  }
+  document.querySelectorAll(".tabs").forEach(list => {
+    if (list.id === "shot-tabs") wireTabs(list, t => {
+      document.querySelectorAll(".shot").forEach(s => s.hidden = !(t.dataset.g === "all" || s.dataset.g === t.dataset.g));
+    });
+    else if (list.id === "kenya-tabs") wireTabs(list, t => showSprites(t.dataset.set));
+    else wireTabs(list);
+  });
+
+  // Kenyalang sets.
+  const SETS = {
+    grow: [["01_baby", "Baby", "Levels 1–2"], ["02_youth", "Youth", "Levels 3–5"], ["03_adult", "Adult", "Levels 6–8"], ["04_ranger", "Ranger", "Levels 9–10"]],
+    gear: [["05_n95_mask", "N95 mask", "Haze badge"], ["06_life_vest", "Life jacket", "Flood badge"], ["07_flashlight", "Flashlight", "Landslide badge"],
+           ["08_fire_extinguisher", "Extinguisher", "Fire badge"], ["09_rescue_helmet", "Helmet", "Earthquake badge"]],
+    pose: [["10_waving", "Waving", "Pose"], ["11_reading", "Reading", "Pose"], ["12_thumbs_up", "Thumbs up", "Pose"]],
+  };
+  const sprites = document.getElementById("sprites");
+  function showSprites(set) {
+    sprites.innerHTML = SETS[set].map(([f, name, note]) =>
+      `<figure class="sprite panel"><img src="site/kenyalang/${f}.webp" loading="lazy" alt="Kenyalang: ${name}"><figcaption><div class="pix">${name}</div><small>${note}</small></figcaption></figure>`).join("");
+  }
+  showSprites("grow");
+
+  // Swatches copy their hex.
+  const note = document.getElementById("copy-note");
+  document.querySelectorAll(".swatch").forEach(s => s.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(s.dataset.hex); note.textContent = `Copied ${s.dataset.hex}`; }
+    catch { note.textContent = s.dataset.hex; }
+  }));
+
+  // Mini quiz, same feedback rules as the app.
+  const quiz = document.getElementById("mini-quiz");
+  const fb = quiz.querySelector(".feedback");
+  quiz.querySelectorAll(".answer").forEach(a => a.addEventListener("click", () => {
+    const right = a.dataset.right === "true";
+    quiz.querySelectorAll(".answer").forEach(x => { x.dataset.state = ""; x.querySelector(".mark").textContent = ""; });
+    quiz.querySelector('[data-right="true"]').dataset.state = "right";
+    quiz.querySelector('[data-right="true"] .mark').textContent = "RIGHT";
+    if (!right) { a.dataset.state = "wrong"; a.querySelector(".mark").textContent = "YOUR PICK"; }
+    fb.classList.add("show"); fb.classList.toggle("bad", !right);
+    fb.querySelector("b").textContent = right ? "Correct! +5 XP" : "Not quite";
+  }));
+</script>
+</body>
+</html>

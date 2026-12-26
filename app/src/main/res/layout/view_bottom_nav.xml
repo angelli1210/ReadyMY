@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tab bar shared by Home, Go-bag, My practice, Badges and Profile; the current tab is yellow.
+     Assignment brief, Task 1b: Navigation between screens. BottomNav.kt opens the screen of the tapped tab. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/nav"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/ink"
+    android:orientation="horizontal"
+    android:paddingStart="8dp"
+    android:paddingTop="6dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        android:id="@+id/navHome"
+        style="@style/Widget.ReadyMY.NavTab"
+        android:text="HOME" />
+
+    <TextView
+        android:id="@+id/navBag"
+        style="@style/Widget.ReadyMY.NavTab"
+        android:text="GO-BAG" />
+
+    <TextView
+        android:id="@+id/navPractice"
+        style="@style/Widget.ReadyMY.NavTab"
+        android:text="PRACTICE" />
+
+    <TextView
+        android:id="@+id/navBadges"
+        style="@style/Widget.ReadyMY.NavTab"
+        android:text="BADGES" />
+
+    <TextView
+        android:id="@+id/navProfile"
+        style="@style/Widget.ReadyMY.NavTab"
+        android:text="PROFILE" />
+</LinearLayout>

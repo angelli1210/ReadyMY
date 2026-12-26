@@ -1,0 +1,134 @@
+<title>ReadyMY Heart Cursor</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=Material+Symbols+Rounded:opsz,wght,FILL@24,600,0..1&display=swap">
+<style>
+/* Layout: three interactive answer lists in a wrapping grid: A pixel heart, B rounded heart in the same slot, C heart sticker on the corner. App tokens from the spec; light-only like the app. */
+:root{
+  color-scheme: light;
+  --page:#EFE7D8; --page-ink:#3A332C;
+  --bg:#FFF8EE; --surface:#FFFFFF; --ink:#1F1A17; --muted:#6F6A64; --highlight:#FFD23F;
+  --heart:#D64545; --success-soft:#D7F5E3; --success-text:#1B5E3A; --error-soft:#FDE2E1; --error-text:#9B1C1C;
+  --unsure-soft:#E6F0FA; --unsure-text:#164A7A;
+  --display:"Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --body:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--page-ink);font-family:var(--body);padding-block:28px 40px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:1100px;margin:0 auto;display:grid;gap:24px}
+h1{font-family:var(--display);font-size:26px;margin:0 0 6px;color:var(--ink);text-wrap:balance}
+header p{margin:0;max-width:64ch;line-height:1.5}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.card{background:var(--bg);border:3px solid var(--ink);border-radius:24px;padding:18px 16px;display:grid;gap:12px;box-shadow:5px 5px 0 var(--ink);color:var(--ink);min-width:0}
+.card h2{font-family:var(--display);font-size:18px;margin:0}
+.card .sub{font-size:13px;color:var(--muted);margin:-6px 0 2px}
+.q{font-weight:700;font-size:17px;line-height:1.4;margin:4px 0}
+.ms{font-family:"Material Symbols Rounded";font-weight:600;font-style:normal;font-size:22px;line-height:1;font-variation-settings:"FILL" 1;display:inline-block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--highlight);outline-offset:3px}
+
+/* answer button = existing StickerButton look */
+.opt{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:56px;background:var(--surface);border:2px solid var(--ink);border-radius:16px;padding:12px 14px 12px 16px;font-size:16px;font-weight:700;line-height:1.35;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s,padding .15s}
+.opt:active:not([disabled]){transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.opt .txt{flex:1}
+.opt .end{flex:none}
+.opt[disabled]{cursor:default}
+.opt.right{background:var(--success-soft);color:var(--success-text)}
+.opt.wrong{background:var(--error-soft);color:var(--error-text)}
+/* A and B reserve a heart slot on every answer, so the text never jumps when the heart appears */
+.A .opt,.B .opt{padding-left:46px}
+.heart{position:absolute;left:12px;top:50%;width:26px;height:26px;margin-top:-13px;display:grid;place-items:center;pointer-events:none;opacity:0}
+.has-heart .heart{opacity:1;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.4) rotate(var(--r,0deg))}60%{transform:scale(1.18) rotate(var(--r,0deg))}100%{transform:scale(1) rotate(var(--r,0deg))}}
+.heart.break{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0) rotate(var(--r,0deg))}25%{transform:translateX(-3px) rotate(var(--r,0deg))}75%{transform:translateX(3px) rotate(var(--r,0deg))}}
+@media (prefers-reduced-motion: reduce){.has-heart .heart,.heart.break{animation:none}.opt{transition:none}}
+
+/* A: pixel heart */
+.A .heart canvas{image-rendering:pixelated;width:21px;height:18px}
+/* B: our rounded icon set, no circle, slight tilt */
+.B .heart{--r:-8deg;transform:rotate(-8deg);color:var(--heart)}
+.B .heart .ms{font-size:26px}
+/* C: a heart sticker stuck on the answer's top-left corner, like a badge on a tile */
+.C .heart{--r:-12deg;transform:rotate(-12deg);left:-10px;top:-12px;margin-top:0;width:32px;height:32px;background:var(--surface);border:2px solid var(--ink);border-radius:50%;color:var(--heart);box-shadow:2px 2px 0 var(--ink);z-index:1}
+.C .heart .ms{font-size:19px}
+
+.unsure{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:2px dashed var(--unsure-text);color:var(--unsure-text);background:var(--unsure-soft);border-radius:16px;padding:12px;font-size:14.5px;font-weight:700}
+.reset{justify-self:start;background:var(--highlight);border:2px solid var(--ink);border-radius:12px;padding:8px 14px;font-weight:700;box-shadow:0 3px 0 var(--ink)}
+.how{margin:0;padding-left:18px;font-size:13.5px;line-height:1.5;display:grid;gap:3px;color:var(--ink)}
+.panel{background:var(--surface);border:2px solid var(--ink);border-radius:16px;padding:16px;color:var(--ink);line-height:1.55;font-size:14px}
+.panel h2{font-family:var(--display);font-size:19px;margin:0 0 8px}
+.panel ul{margin:0;padding-left:18px;display:grid;gap:5px}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Heart on the answer you pick</h1>
+    <p>Tap an answer in any list. The heart pops onto your choice, then the answer is checked as the app does now. Pick a wrong one to see the heart break. The correct answer here is "Stay indoors and close the windows".</p>
+  </header>
+
+  <div class="pair">
+    <section class="card A" data-v="A">
+      <h2>A · Pixel heart</h2>
+      <div class="sub">The one from the mockup, kept as a small game accent</div>
+      <div class="q">The Air Pollutant Index is over 200. What should you do first?</div>
+      <div class="list"></div>
+      <button class="unsure" type="button"><span class="ms" style="font-size:19px">help</span>I'm not sure, show me</button>
+      <button class="reset" type="button">Try again</button>
+    </section>
+
+    <section class="card B" data-v="B">
+      <h2>B · Rounded heart</h2>
+      <div class="sub">Same spot as A, drawn with our rounded icon set, tilted −8°</div>
+      <div class="q">The Air Pollutant Index is over 200. What should you do first?</div>
+      <div class="list"></div>
+      <button class="unsure" type="button"><span class="ms" style="font-size:19px">help</span>I'm not sure, show me</button>
+      <button class="reset" type="button">Try again</button>
+    </section>
+
+    <section class="card C" data-v="C">
+      <h2>C · Corner sticker</h2>
+      <div class="sub">A heart sticker slapped on the corner of your answer</div>
+      <div class="q">The Air Pollutant Index is over 200. What should you do first?</div>
+      <div class="list"></div>
+      <button class="unsure" type="button"><span class="ms" style="font-size:19px">help</span>I'm not sure, show me</button>
+      <button class="reset" type="button">Try again</button>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>How it would work in the app</h2>
+    <ul>
+      <li>Tap: the button presses down, the heart pops in on the left (0.45 s), then the answer locks and turns green or red as it does now.</li>
+      <li>Right answer: the heart stays, with the green check on the right.</li>
+      <li>Wrong answer: the heart shakes and becomes a broken heart, red X on the right; the correct answer still turns green.</li>
+      <li>The check and X icons stay, so the result never depends on colour alone. Screen readers keep reading "your answer, wrong" / "correct answer".</li>
+      <li>With animations turned off, the heart simply appears.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const OPTS=["Go for a run to stay healthy","Stay indoors and close the windows","Open the windows for fresh air"],ANSWER=1;
+const PIX={heart:[".##.##.","#######","#######",".#####.","..###..","...#..."],broken:[".##.##.","###.###","####.##",".##.##.","..#.#..","...#..."]};
+function pixel(name){const g=PIX[name],c=document.createElement("canvas");c.width=7;c.height=6;const x=c.getContext("2d");x.fillStyle="#D64545";g.forEach((r,y)=>[...r].forEach((p,i)=>{if(p==="#")x.fillRect(i,y,1,1)}));return c}
+function heart(v,broken){const s=document.createElement("span");s.className="heart";if(v==="A")s.appendChild(pixel(broken?"broken":"heart"));else{const m=document.createElement("span");m.className="ms";m.textContent=broken?"heart_broken":"favorite";s.appendChild(m)}return s}
+function build(card){
+  const v=card.dataset.v,list=card.querySelector(".list");list.innerHTML="";list.style.display="grid";list.style.gap="12px";
+  OPTS.forEach((t,i)=>{const b=document.createElement("button");b.className="opt";b.type="button";b.innerHTML='<span class="txt"></span><span class="end"></span>';b.querySelector(".txt").textContent=t;b.addEventListener("click",()=>pick(card,i));list.appendChild(b)});
+  card.querySelector(".unsure").hidden=false;
+}
+function pick(card,i){
+  const v=card.dataset.v,btns=[...card.querySelectorAll(".opt")],b=btns[i];
+  btns.forEach(x=>x.disabled=true);
+  b.classList.add("has-heart");b.prepend(heart(v,false));
+  setTimeout(()=>{
+    btns[ANSWER].classList.add("right");btns[ANSWER].querySelector(".end").innerHTML='<span class="ms">check_circle</span>';
+    if(i!==ANSWER){b.classList.add("wrong");b.querySelector(".end").innerHTML='<span class="ms">cancel</span>';const h=b.querySelector(".heart");const nh=heart(v,true);nh.classList.add("break");h.replaceWith(nh)}
+    card.querySelector(".unsure").hidden=true;
+  },480);
+}
+document.querySelectorAll(".card").forEach(c=>{build(c);c.querySelector(".reset").addEventListener("click",()=>build(c));c.querySelector(".unsure").addEventListener("click",()=>{const btns=[...c.querySelectorAll(".opt")];btns.forEach(x=>x.disabled=true);btns[ANSWER].classList.add("right");btns[ANSWER].querySelector(".end").innerHTML='<span class="ms">check_circle</span>';c.querySelector(".unsure").hidden=true})});
+// Show one finished example at rest so the page is complete without a tap.
+pick(document.querySelector(".A"),0);pick(document.querySelector(".B"),1);pick(document.querySelector(".C"),1);
+</script>

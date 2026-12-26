@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Type scale. Jersey 10 (pixel font) for Display, Headline, Button, the Pixel styles and NavTab; DM Sans for
+     body text. Jersey is narrow with one weight, so its sizes are about a third larger. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="TextAppearance.ReadyMY" parent="TextAppearance.AppCompat">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:fontFamily">@font/dmsans</item>
+        <item name="fontFamily">@font/dmsans</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="TextAppearance.ReadyMY.Display">
+        <item name="android:fontFamily">@font/jersey10</item>
+        <item name="fontFamily">@font/jersey10</item>
+        <item name="android:textSize">44sp</item>
+        <item name="lineHeight">44sp</item>
+        <item name="android:lineHeight" tools:targetApi="28">44sp</item>
+    </style>
+
+    <style name="TextAppearance.ReadyMY.Headline">
+        <item name="android:fontFamily">@font/jersey10</item>
+        <item name="fontFamily">@font/jersey10</item>
+        <item name="android:textSize">30sp</item>
+        <item name="lineHeight">31sp</item>
+        <item name="android:lineHeight" tools:targetApi="28">31sp</item>
+    </style>
+
+    <style name="TextAppearance.ReadyMY.Button">
+        <item name="android:fontFamily">@font/jersey10</item>
+        <item name="fontFamily">@font/jersey10</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="textAllCaps">true</item>
+    </style>
+
+    <style name="TextAppearance.ReadyMY.Title">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="lineHeight">22sp</item>
+        <item name="android:lineHeight" tools:targetApi="28">22sp</item>
+    </style>
+
+    <style name="TextAppearance.ReadyMY.Question">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="lineHeight">24sp</item>
+        <item name="android:lineHeight" tools:targetApi="28">24sp</item>
+    </style>
+
+    <style name="TextAppearance.ReadyMY.Body">
+        <item name="android:textSize">15sp</item>
+        <item name="lineHeight">22sp</item>
+        <item name="android:lineHeight" tools:targetApi="28">22sp</item>
+    </style>
+
+    <style name="TextAppearance.ReadyMY.Label">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.ReadyMY.Caption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/muted</item>
+    </style>
+
+    <style name="TextAppearance.ReadyMY.SmallButton">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Widget.ReadyMY.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/bg</item>
+        <item name="titleTextAppearance">@style/TextAppearance.ReadyMY.Title</item>
+        <item name="titleTextColor">@color/ink</item>
+        <item name="navigationIconTint">@color/ink</item>
+        <item name="android:elevation">0dp</item>
+    </style>
+
+    <style name="Widget.ReadyMY.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/til_stroke</item>
+        <item name="boxStrokeWidth">2dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="boxCornerRadiusTopStart">16dp</item>
+        <item name="boxCornerRadiusTopEnd">16dp</item>
+        <item name="boxCornerRadiusBottomStart">16dp</item>
+        <item name="boxCornerRadiusBottomEnd">16dp</item>
+        <item name="boxBackgroundColor">@color/surface</item>
+        <item name="hintTextColor">@color/ink</item>
+        <item name="android:textColorHint">@color/muted</item>
+        <item name="errorTextColor">@color/error_text</item>
+        <item name="errorIconTint">@color/error_text</item>
+        <item name="boxStrokeErrorColor">@color/error_text</item>
+        <item name="endIconTint">@color/ink</item>
+        <item name="hintTextAppearance">@style/TextAppearance.ReadyMY.Label</item>
+        <item name="errorTextAppearance">@style/TextAppearance.ReadyMY.Label</item>
+    </style>
+
+    <style name="Widget.ReadyMY.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="thumbTint">@color/switch_thumb</item>
+        <item name="trackTint">@color/switch_track</item>
+        <item name="trackDecorationTint">@color/ink</item>
+    </style>
+
+    <style name="Widget.ReadyMY.CheckBox" parent="Widget.Material3.CompoundButton.CheckBox">
+        <item name="buttonTint">@color/ink</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <style name="Widget.ReadyMY.ProgressBar" parent="Widget.AppCompat.ProgressBar.Horizontal">
+        <item name="android:progressDrawable">@drawable/progress_sticker</item>
+        <item name="android:indeterminate">false</item>
+        <item name="android:max">100</item>
+    </style>
+
+    <style name="Widget.ReadyMY.NavTab" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">2dp</item>
+        <item name="android:layout_marginEnd">2dp</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:drawablePadding">2dp</item>
+        <item name="android:fontFamily">@font/jersey10</item>
+        <item name="fontFamily">@font/jersey10</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="Widget.ReadyMY.ApiBand" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginEnd">2dp</item>
+    </style>
+
+    <style name="TextAppearance.ReadyMY.Pixel">
+        <item name="android:fontFamily">@font/jersey10</item>
+        <item name="fontFamily">@font/jersey10</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textSize">22sp</item>
+    </style>
+
+    <!-- Options menu items. -->
+    <style name="TextAppearance.ReadyMY.PixelMenu" parent="TextAppearance.ReadyMY.Pixel">
+        <item name="android:textSize">21sp</item>
+    </style>
+
+    <!-- Short grey line under a pixel heading: Jersey at a size that still reads easily. -->
+    <style name="TextAppearance.ReadyMY.PixelNote" parent="TextAppearance.ReadyMY.Pixel">
+        <item name="android:textColor">@color/muted</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Badge spot on a quiz card: stepped pixel ring, dot and icon.
+     Grey = no badge yet, green = badge (4+ right), gold trophy = mastered (all 5 right). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ring"
+    android:layout_width="44dp"
+    android:layout_height="44dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:padding="4dp">
+
+    <FrameLayout
+        android:id="@+id/dot"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="4dp">
+
+        <ImageView
+            android:id="@+id/badgeIcon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+</FrameLayout>

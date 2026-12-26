@@ -1,0 +1,10 @@
+{
+  "frames": 4,
+  "ms": [
+    160,
+    160,
+    160,
+    160
+  ],
+  "block": "irregular lattice, measured per region. Water (y>=143): 29 columns with x edges [10, 17, 26, 36, 44, 52, 62, 70, 76, 84, 92, 99, 107, 115, 124, 132, 141, 149, 159, 166, 173, 180, 186, 195, 204, 213, 221, 230, 240, 247] (6-10 px wide, mean 8.2); row levels step 7 px for the tall side humps (tops 145/152/159/166, trough 170-188) and 6-7 px for the low hump under the house (tops 151/157/164); wave 2 = wave 1 + 39..43 px; wavelength 84 px = 10.5 columns. House (y<143, not animated): about 10 px blocks."
+}

@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Full-screen level up. Title LEVEL UP!, or KENYALANG GREW UP! when Kenyalang, the hornbill mascot, reaches a
+     new growth stage and gets a new look; party poppers either side. Then a card: LV n to LV n+1 (or old to new
+     stage), XP bar, next look, CONTINUE. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:scrollbars="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Title and Kenyalang are stacked, so the scene is at least as tall as both and the bird never covers the
+             title on a short screen. adjustViewBounds keeps the sky image's 941 px height from sizing the scene. -->
+        <FrameLayout
+            android:id="@+id/scene"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="300dp">
+
+            <ImageView
+                android:id="@+id/sky"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_header_shade" />
+
+            <!-- Confetti, behind the title and Kenyalang so it never covers them. -->
+            <com.swe401.readymy.ui.common.ConfettiView
+                android:id="@+id/confetti"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <com.swe401.readymy.ui.common.OutlineTextView
+                    android:id="@+id/title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:accessibilityHeading="true"
+                    android:gravity="center" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:minHeight="6dp" />
+
+                <!-- One Kenyalang for a new level; the old look, an arrow and the new look when the stage changes. -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    android:gravity="bottom"
+                    android:importantForAccessibility="noHideDescendants"
+                    android:layoutDirection="ltr"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/oldBuddy"
+                        android:layout_width="104dp"
+                        android:layout_height="120dp"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitCenter"
+                        android:visibility="gone" />
+
+                    <ImageView
+                        android:id="@+id/arrow"
+                        android:layout_width="84dp"
+                        android:layout_height="65dp"
+                        android:layout_marginBottom="28dp"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitCenter"
+                        android:visibility="gone" />
+
+                    <ImageView
+                        android:id="@+id/buddy"
+                        android:layout_width="168dp"
+                        android:layout_height="184dp"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitCenter" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- White poof the new look springs out of; code moves it over the new Kenyalang. -->
+            <ImageView
+                android:id="@+id/poof"
+                android:layout_width="140dp"
+                android:layout_height="140dp"
+                android:layout_gravity="top|left"
+                tools:ignore="RtlHardcoded"
+                android:importantForAccessibility="no"
+                android:visibility="gone" />
+
+            <!-- Party poppers on each side of the title (placed in code); the right one is mirrored. -->
+            <ImageView
+                android:id="@+id/popL"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_gravity="top|left"
+                tools:ignore="RtlHardcoded"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:visibility="invisible" />
+
+            <ImageView
+                android:id="@+id/popR"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_gravity="top|left"
+                tools:ignore="RtlHardcoded"
+                android:importantForAccessibility="no"
+                android:rotationY="180"
+                android:scaleType="fitCenter"
+                android:visibility="invisible" />
+        </FrameLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:background="@drawable/flag_stripe" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:background="@color/ink" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="18dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="20dp">
+
+            <LinearLayout
+                android:id="@+id/card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:focusable="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingStart="18dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="20dp">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:importantForAccessibility="noHideDescendants"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/fromChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="4dp" />
+
+                    <ImageView
+                        android:id="@+id/chipArrow"
+                        android:importantForAccessibility="no"
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:src="@drawable/ic_play_arrow_fill" />
+
+                    <TextView
+                        android:id="@+id/toChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="4dp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/headline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:textAppearance="@style/TextAppearance.ReadyMY.Pixel"
+                    android:textColor="@color/ink"
+                    android:textSize="26sp" />
+
+                <TextView
+                    android:id="@+id/newLook"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:importantForAccessibility="no"
+                    android:text="Kenyalang's new look now shows on Home, Badges and Profile."
+                    android:textAppearance="@style/TextAppearance.ReadyMY.PixelNote"
+                    android:visibility="gone" />
+
+                <com.swe401.readymy.ui.common.PixelBlocks
+                    android:id="@+id/bar"
+                    android:layout_width="match_parent"
+                    android:layout_height="16dp"
+                    android:layout_marginTop="14dp"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/barLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:importantForAccessibility="no" />
+
+                <!-- Kenyalang's next look as a dark silhouette, in a dashed box. -->
+                <LinearLayout
+                    android:id="@+id/nextLook"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:importantForAccessibility="noHideDescendants"
+                    android:orientation="horizontal"
+                    android:paddingStart="10dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="8dp">
+
+                    <ImageView
+                        android:id="@+id/nextBuddy"
+                        android:importantForAccessibility="no"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:alpha="0.35"
+                        android:scaleType="fitCenter" />
+
+                    <TextView
+                        android:id="@+id/nextText"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:textAppearance="@style/TextAppearance.ReadyMY.PixelNote"
+                        android:textSize="19sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/ok"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

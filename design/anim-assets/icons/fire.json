@@ -1,0 +1,10 @@
+{
+  "frames": 4,
+  "ms": [
+    110,
+    110,
+    110,
+    110
+  ],
+  "block": "irregular lattice measured from fire.png, not one integer grid: outer flame columns about 12.75 px (x edges 20,33,45,57,70,84,97,109,122,135,147,160,172,185,197,210,223,237) and rows about 12 px (y edges 9,21,33,45,49,67,79,91,103,...); the inner cut-out sits on its own about 11.6 px pitch (x edges 70,81,93,105,117,131,141,152,164,175,185; y edges 111,121,131,141,153,164,176). Edited blocks are 10-14 px wide and 9-12 px tall on those edges."
+}

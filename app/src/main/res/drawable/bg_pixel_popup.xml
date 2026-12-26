@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Options menu popup, drawn like PixelBoxDrawable: white panel, 3dp navy sides and top, a 5dp navy bottom edge,
+     and open (notched) corners. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- top edge and bottom edge -->
+    <item android:left="3dp" android:right="3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/ink" />
+        </shape>
+    </item>
+    <!-- side edges -->
+    <item android:top="3dp" android:bottom="5dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/ink" />
+        </shape>
+    </item>
+    <!-- panel -->
+    <item android:left="3dp" android:top="3dp" android:right="3dp" android:bottom="5dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/surface" />
+        </shape>
+    </item>
+</layer-list>

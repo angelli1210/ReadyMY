@@ -1,0 +1,83 @@
+<title>ReadyMY Body Fonts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=DM+Sans:wght@400;500;700&family=Nunito:wght@500;700;800&family=Baloo+2:wght@500;700&family=Fredoka:wght@400;500;600&family=Lexend:wght@400;500;600&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL@24,600,0..1&display=swap">
+<style>
+/* Layout: one card per body font, each showing the welcome sheet (heading, three feature rows, button, footer) at phone width; cards wrap. Headings stay Jersey 10. Light-only like the app. */
+:root{
+  color-scheme: light; font-synthesis:none;
+  --page:#DCEBFF; --navy:#0B2A6B; --cloud:#F4F8FF; --orange:#FF7A1A; --orange-dark:#C24E00;
+  --yellow:#FFD21F; --green:#1F8A4C; --muted:#4D5B7A; --flood:#8FD3FF; --ink:#14141A;
+  --pix:"Jersey 10", "Courier New", monospace;
+}
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--navy);font-family:"DM Sans",system-ui,sans-serif;padding-block:28px 40px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:1200px;margin:0 auto;display:grid;gap:22px}
+header h1{font-family:var(--pix);font-weight:400;font-size:42px;margin:0 0 6px;line-height:1}
+header p{margin:0;max-width:72ch;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.card{background:#fff;border:3px solid var(--navy);border-radius:16px;box-shadow:4px 4px 0 var(--navy);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card .name{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 14px;border-bottom:3px solid var(--navy);background:#EEF5FF}
+.card .name b{font-size:15px}.card .name span{font-size:12px;color:var(--muted)}
+.card.now .name{background:#FFF4C2}
+.ms{font-family:"Material Symbols Rounded";font-weight:600;font-style:normal;font-size:22px;line-height:1;font-variation-settings:"FILL" 1;display:inline-block}
+
+.sheet{background:var(--cloud);padding:18px 18px 16px;display:grid;gap:14px;font-family:var(--b);color:var(--ink)}
+.sheet h2{font-family:var(--pix);font-weight:400;font-size:34px;line-height:1;margin:0;color:var(--navy)}
+
+/* new rows: sticker icon + bold short title + one soft line */
+.rows{display:grid;gap:10px}
+.r{display:flex;align-items:center;gap:12px;background:#fff;border:2.5px solid var(--navy);border-radius:14px;padding:9px 12px 9px 9px;box-shadow:3px 3px 0 var(--navy)}
+.r i{flex:none;width:40px;height:40px;border-radius:11px;border:2.5px solid var(--navy);display:grid;place-items:center;font-style:normal;transform:rotate(-6deg)}
+.r:nth-child(2) i{transform:rotate(5deg)}
+.r i .ms{font-size:22px}
+.r b{display:block;font-weight:var(--bw,700);font-size:16px;line-height:1.2;color:var(--navy)}
+.r span{display:block;font-size:13.5px;line-height:1.3;color:var(--muted);margin-top:1px}
+
+/* old rows, for the reference card */
+.old{display:grid;gap:12px}
+.old div{display:flex;align-items:center;gap:12px;font-size:16px;line-height:1.3}
+.old i{flex:none;width:40px;height:40px;border-radius:11px;border:2.5px solid var(--navy);display:grid;place-items:center;font-style:normal}
+
+.btn{text-align:center;background:var(--orange);color:#fff;border:3px solid var(--navy);border-radius:12px;padding:9px;font-family:var(--pix);font-size:28px;line-height:1;letter-spacing:.04em;box-shadow:0 4px 0 var(--navy);text-shadow:0 2px 0 var(--orange-dark)}
+.foot{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:var(--bw,700);color:var(--navy);background:#E3EEFF;border:2px solid var(--navy);border-radius:99px;padding:3px 10px 3px 7px}
+.pill .ms{font-size:16px}
+.oldfoot{text-align:center;font-size:13px;color:var(--muted)}
+.notes{font-size:13px;color:var(--muted);padding:10px 14px;line-height:1.45;border-top:2px dashed #C5D3EA;margin-top:auto;font-family:"DM Sans",system-ui,sans-serif}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Body text that fits the pixel headings</h1>
+    <p>The first card is what the mockup has now. The others change two things: the reading font, and the rows themselves. Each row becomes a small card with a tilted sticker icon, a bold one-word title and a short line under it, and the footer becomes two badges. Pick the font that feels right; the row style is the same in all of them.</p>
+  </header>
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+const FONTS=[
+  {n:"DM Sans, old rows",b:"'DM Sans'",old:true,note:"Now: plain sentences next to icons. Fine to read but flat, and it doesn't match the game look."},
+  {n:"DM Sans",b:"'DM Sans'",note:"Same font with the new rows. Neutral and very readable."},
+  {n:"Nunito",b:"'Nunito'",bw:800,note:"Rounded ends, friendly. Pairs well with pixel headings and stays easy to read."},
+  {n:"Baloo 2",b:"'Baloo 2'",note:"Soft, chubby game-UI font. Most playful; good for short labels."},
+  {n:"Fredoka",b:"'Fredoka'",bw:600,note:"Very round and bubbly. Cute, a bit young for high-school students."},
+  {n:"Lexend",b:"'Lexend'",bw:600,note:"Designed for easy reading. Clean but less playful."},
+  {n:"M PLUS Rounded 1c",b:"'M PLUS Rounded 1c'",bw:800,note:"Rounded, slightly Japanese-game feel. Neat and readable."}
+];
+const ROWS=[["menu_book","var(--flood)","var(--ink)","Learn","What to do in haze, floods, fires and more"],["quiz","var(--yellow)","var(--ink)","Quiz","Quick 5-question tests"],["workspace_premium","var(--green)","#fff","Earn","Badges, and a hornbill that grows with you"]];
+const grid=document.getElementById("grid");
+FONTS.forEach(x=>{
+  const c=document.createElement("section");c.className="card"+(x.old?" now":"");
+  c.style.setProperty("--b",x.b+",system-ui,sans-serif");if(x.bw)c.style.setProperty("--bw",x.bw);
+  const rows=x.old
+    ?`<div class="old">${ROWS.map(r=>`<div><i style="background:${r[1]};color:${r[2]}"><span class="ms">${r[0]}</span></i>${r[0]==="menu_book"?"Learn what to do in haze, floods, fires and more":r[0]==="quiz"?"Test yourself with quick quizzes":"Earn badges and grow your hornbill"}</div>`).join("")}</div>`
+    :`<div class="rows">${ROWS.map(r=>`<div class="r"><i style="background:${r[1]};color:${r[2]}"><span class="ms">${r[0]}</span></i><div><b>${r[3]}</b><span>${r[4]}</span></div></div>`).join("")}</div>`;
+  const foot=x.old?`<div class="oldfoot">Works offline · No account needed</div>`
+    :`<div class="foot"><span class="pill"><span class="ms">wifi_off</span>Works offline</span><span class="pill"><span class="ms">no_accounts</span>No account needed</span></div>`;
+  c.innerHTML=`<div class="name"><b></b><span>${x.old?"in the mockup now":"Google Fonts, free"}</span></div>
+  <div class="sheet"><h2>Let's get ready together</h2>${rows}<div class="btn">GET STARTED</div>${foot}</div><div class="notes"></div>`;
+  c.querySelector(".name b").textContent=x.n;c.querySelector(".notes").textContent=x.note;
+  grid.appendChild(c);
+});
+</script>

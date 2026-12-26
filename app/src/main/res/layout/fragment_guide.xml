@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guide: one section card at a time; swipe or tap the previous/next arrow buttons to switch.
+     Seeing every card the first time gives +20 XP (shown as a pop-up). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp">
+
+        <!-- Card counter as on the Cards tab (green = seen, yellow = current). The previous/next arrow buttons sit on this row, so
+             students who miss the swipe can still switch and the card keeps its height. Each button: 36dp box,
+             48dp touch area. -->
+        <LinearLayout
+            android:id="@+id/counterRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/side_padding"
+            android:layout_marginEnd="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/counter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <FrameLayout
+                android:id="@+id/prev"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:clickable="true"
+                android:contentDescription="Previous card"
+                android:focusable="true">
+
+                <FrameLayout
+                    android:id="@+id/prevBox"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="center">
+
+                    <ImageView
+                        android:id="@+id/prevIcon"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:rotation="180"
+                        android:src="@drawable/ic_play_arrow_fill" />
+                </FrameLayout>
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/next"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:clickable="true"
+                android:contentDescription="Next card"
+                android:focusable="true">
+
+                <FrameLayout
+                    android:id="@+id/nextBox"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="center">
+
+                    <ImageView
+                        android:id="@+id/nextIcon"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_play_arrow_fill" />
+                </FrameLayout>
+            </FrameLayout>
+        </LinearLayout>
+
+        <com.swe401.readymy.ui.common.PixelBlocks
+            android:id="@+id/cardBlocks"
+            android:layout_width="match_parent"
+            android:layout_height="16dp"
+            android:layout_marginStart="@dimen/side_padding"
+            android:layout_marginTop="2dp"
+            android:layout_marginEnd="@dimen/side_padding"
+            android:importantForAccessibility="no" />
+
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/pages"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="10dp"
+            android:layout_weight="1" />
+
+        <!-- Shown instead of the cards when an admin has deleted every lesson of this disaster. -->
+        <TextView
+            android:id="@+id/empty"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/dmsans_medium"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="No lessons for this disaster yet. Try the Flashcards or the quiz."
+            android:textColor="@color/muted"
+            android:textSize="16sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/emergency"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="6dp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/xpPop"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="70dp"
+        android:layout_marginEnd="30dp"
+        android:importantForAccessibility="no"
+        android:text="+20 XP"
+        android:visibility="invisible" />
+</FrameLayout>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded "local_hospital" weight 600 (Apache License 2.0, Google) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="960" android:viewportHeight="960">
+    <group android:translateY="960">
+        <path android:fillColor="#FF1F1A17" android:pathData="M407-407v58.52q0 30.42 21.29 51.71T480-275.48q30.42 0 51.71-21.29T553-348.48V-407h58.52q30.42 0 51.71-21.29T684.52-480q0-30.42-21.29-51.71T611.52-553H553v-58.52q0-30.42-21.29-51.71T480-684.52q-30.42 0-51.71 21.29T407-611.52V-553h-58.52q-30.42 0-51.71 21.29T275.48-480q0 30.42 21.29 51.71T348.48-407H407ZM206.78-100.78q-44.3 0-75.15-30.85-30.85-30.85-30.85-75.15v-546.44q0-44.3 30.85-75.15 30.85-30.85 75.15-30.85h546.44q44.3 0 75.15 30.85 30.85 30.85 30.85 75.15v546.44q0 44.3-30.85 75.15-30.85 30.85-75.15 30.85H206.78Zm0-106h546.44v-546.44H206.78v546.44Zm0-546.44v546.44-546.44Z"/>
+    </group>
+</vector>

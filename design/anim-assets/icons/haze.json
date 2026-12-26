@@ -1,0 +1,10 @@
+{
+  "frames": 4,
+  "ms": [
+    220,
+    220,
+    220,
+    220
+  ],
+  "block": "6 px nominal blocks, lattice anchored at x=9, y=23 (x cuts 9,15,21,...; y cuts 23,29,35,...), with 1-3 px jitter from the non-integer upscale (right half sits about 3 px early: 150,156,...,247). Frames move whole row bands sideways by 6 or 12 px (1 or 2 blocks): cloud dome up to 2 blocks, cloud shoulders and foot 1 block, bar row and dot row 2 blocks either side of home."
+}
